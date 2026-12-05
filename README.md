@@ -1,6 +1,6 @@
 # Predicting Restaurant Net Margin from Food Delivery Orders
 
-**DSCI 522 - Group 15 | Milestone 2**
+**DSCI 522 - Group 15 | Milestone 3**
 
 ## Authors
 
@@ -67,21 +67,63 @@ Download the image pinned to a commit-SHA tag in `docker-compose.yml`:
 docker compose pull
 ```
 
-Wait for the download to finish before rendering. Docker selects the appropriate image for Intel/AMD or ARM computers.
+Wait for the download to finish before running the scripts. Docker selects the appropriate image for Intel/AMD or ARM computers.
 
-### 3. Render the report
+### 3. Download the raw data
 
-Run the complete analysis inside the container:
+Run the following commands in order from the repository root, waiting for each command to finish successfully before continuing. Each command is written on one line so it can be copied into either macOS Terminal or Windows PowerShell.
+
+The first script downloads the public Kaggle ZIP and saves the raw CSV. It creates the output directory if needed and keeps an existing CSV by default:
+
+```bash
+docker compose run --rm analysis-env Rscript scripts/01_download_data.R --url=https://www.kaggle.com/api/v1/datasets/download/luthfimuthathohirin/global-food-delivery-restaurant-market-2026 --output=data/raw/global_food_delivery_enriched_market_2026.csv
+```
+
+To intentionally replace an existing raw CSV with a fresh download, append `--overwrite`. For exact reproducibility, keep the committed dataset and verify its checksum as described below.
+
+### 4. Prepare and split the data
+
+The second script selects the 11 predictors and target, checks required columns and missing values, and saves an 80% training / 20% test split using seed `522`:
+
+```bash
+docker compose run --rm analysis-env Rscript scripts/02_clean_split_data.R --input=data/raw/global_food_delivery_enriched_market_2026.csv --train_output=data/processed/orders_train.csv --test_output=data/processed/orders_test.csv --seed=522
+```
+
+With the supplied dataset, this creates `data/processed/orders_train.csv` with 6,400 rows and 12 columns and `data/processed/orders_test.csv` with 1,600 rows and 12 columns.
+
+### 5. Generate exploratory figures and tables
+
+The third script reads only the training data and saves exploratory tables in `results/tables/` and figures in `results/figures/`:
+
+```bash
+docker compose run --rm analysis-env Rscript scripts/03_exploratory_analysis.R --input=data/processed/orders_train.csv --output_dir=results
+```
+
+### 6. Fit and evaluate the models
+
+The fourth script compares the mean baseline, linear regression, and ridge regression. It uses seed `522` for five-fold cross-validation on the training data and evaluates the fitted models on the held-out test data:
+
+```bash
+docker compose run --rm analysis-env Rscript scripts/04_fit_evaluate_models.R --train=data/processed/orders_train.csv --test=data/processed/orders_test.csv --output_dir=results --seed=522
+```
+
+The script saves evaluation tables in `results/tables/`, the actual-versus-predicted plot in `results/figures/`, and fitted linear and ridge models in `results/models/`. The scripts create their output directories as needed.
+
+### 7. Render and inspect the report
+
+After all four scripts finish successfully, render the report inside the container:
 
 ```bash
 docker compose run --rm analysis-env quarto render analysis/restaurant-net-margin-prediction.qmd
 ```
 
-The explicit report path is required because the repository has no root `_quarto.yml` listing it. Rendering executes the analysis, creates the processed data, and writes `analysis/restaurant-net-margin-prediction.html`.
+The explicit report path is required because the repository has no root `_quarto.yml` listing it. Rendering reads the saved pipeline outputs and writes `analysis/restaurant-net-margin-prediction.html`; it does not download data, recreate the split, or fit models. If required outputs are missing, the report stops and lists them.
 
-### 4. Container cleanup
+Open `analysis/restaurant-net-margin-prediction.html` in your browser and check that it includes the exploratory figures, model comparison, and final test evaluation. Figures are embedded in the HTML. To regenerate results after changing the raw data or analysis, rerun the scripts in order before rendering again.
 
-The `--rm` option removes the temporary container when rendering finishes. Generated files remain on your computer because the repository is mounted at `/workspace` inside the container.
+### 8. Container cleanup
+
+The `--rm` option removes each temporary container when its command finishes. Generated files remain on your computer because the repository is mounted at `/workspace` inside the container.
 
 If you started a background container with `docker compose up -d`, stop and remove it when finished:
 
@@ -89,17 +131,11 @@ If you started a background container with `docker compose up -d`, stop and remo
 docker compose down
 ```
 
-### 5. Inspect the output
-
-Open `analysis/restaurant-net-margin-prediction.html` in your browser and check that the report includes its figures, model comparison, and final test evaluation. The analysis also produces `data/processed/orders_train.csv` with 6,400 rows and 12 columns and `data/processed/orders_test.csv` with 1,600 rows and 12 columns.
-
-The report generates these CSVs from the raw dataset using random seed `522`. Do not substitute them for the raw input. Re-rendering regenerates the split, assuming the same input and environment.
-
 ## Dataset and reproducibility
 
-The project uses the [Global Food Delivery Restaurant Market 2026 dataset](https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026/data). If `data/raw/global_food_delivery_enriched_market_2026.csv` is missing, the report creates the required directories and downloads the public Kaggle ZIP.
+The project uses the [Global Food Delivery Restaurant Market 2026 dataset](https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026/data). If `data/raw/global_food_delivery_enriched_market_2026.csv` is missing, the download script in step 3 creates the required directories and downloads the public Kaggle ZIP.
 
-If the download fails, download and extract the dataset from the linked Kaggle page. Create `data/raw/` under the repository root if necessary, then place `global_food_delivery_enriched_market_2026.csv` directly inside it. Re-run the container render command.
+If the download fails, download and extract the dataset from the linked Kaggle page. Create `data/raw/` under the repository root if necessary, then place `global_food_delivery_enriched_market_2026.csv` directly inside it. Continue with the data-preparation command in step 4, then run the exploratory and modeling scripts before rendering the report.
 
 The original CSV has SHA-256 checksum `31b2c932fddef2026085c98208b124d8ce4b47dfa9020272e3ba8f80e5699f38`. On macOS, verify it with:
 
@@ -117,7 +153,7 @@ If Kaggle changes the dataset, a new download may not match. Use the original CS
 
 ## Repository structure
 
-The analysis source is `analysis/restaurant-net-margin-prediction.qmd`. Raw and processed CSVs live in `data/raw/` and `data/processed/`. The published report is `docs/index.html`, with `docs/.nojekyll` ensuring it is served without Jekyll processing.
+The four numbered R scripts in `scripts/` download the data, prepare the train/test split, generate exploratory outputs, and fit and evaluate models. Raw and processed CSVs live in `data/raw/` and `data/processed/`. Generated tables, figures, and fitted models live in `results/tables/`, `results/figures/`, and `results/models/`. The report source, `analysis/restaurant-net-margin-prediction.qmd`, reads and displays the saved outputs. The published report is `docs/index.html`, with `docs/.nojekyll` ensuring it is served without Jekyll processing.
 
 `Dockerfile` defines the container, and `docker-compose.yml` selects its image and mounts. `DESCRIPTION` declares exact versions of the project's direct R dependencies and rendering tools; `renv.lock` also pins their transitive dependencies. `.Rprofile` and `renv/` activate the R environment. `.github/workflows/publish-dockerhub.yml` builds and publishes the container image.
 
@@ -127,7 +163,7 @@ If Docker is unavailable, start Docker Desktop and retry. If the image cannot be
 
 If Docker has created a directory named `~/.ssh/id_ed25519.pub` or `~/.gitconfig`, stop the container with `docker compose down`. Remove only that incorrectly created directory, then create the missing key or Git configuration using the setup instructions above before retrying.
 
-If rendering reports an unexpected file path, confirm that you ran the command from the repository root. The `.qmd` file resolves its data paths relative to `analysis/`. If results differ between computers, compare the dataset checksum and container image tag.
+If rendering reports missing pipeline outputs, run steps 3 through 6 successfully before retrying step 7. Run all container commands from the repository root; script arguments use paths relative to that directory, while the `.qmd` file reads outputs using paths relative to `analysis/`. If an R package is missing, run `git pull` and `docker compose pull` to obtain the latest environment configuration and image, then retry the failed command. If results differ between computers, compare the dataset checksum and container image tag.
 
 ## Contributing
 
