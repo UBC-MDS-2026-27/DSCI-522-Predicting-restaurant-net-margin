@@ -9,15 +9,41 @@ execute:
 ---
 
 ```{r}
-library(tidyverse)
-library(glmnet)
-theme_set(theme_minimal())
-set.seed(522)
+#| label: setup
+#| include: false
+# This Quarto report only displays artifacts produced by scripts/.
+# It does not download data, split observations, make plots, or fit models.
+required_outputs <- c(
+  "../data/processed/orders_train.csv",
+  "../data/processed/orders_test.csv",
+  "../results/tables/variable_summary.csv",
+  "../results/tables/category_counts.csv",
+  "../results/tables/margin_summary.csv",
+  "../results/tables/cv_baseline.csv",
+  "../results/tables/cv_linear.csv",
+  "../results/tables/ridge_grid.csv",
+  "../results/tables/model_comparison.csv",
+  "../results/tables/best_lambda.csv",
+  "../results/tables/test_scores.csv",
+  "../results/figures/margin_histogram.png",
+  "../results/figures/margin_scatterplots.png",
+  "../results/figures/margin_by_channel.png",
+  "../results/figures/actual_vs_predicted.png"
+)
+missing_outputs <- required_outputs[!file.exists(required_outputs)]
+if (length(missing_outputs) > 0) {
+  stop(
+    "Missing pipeline output(s):\n - ",
+    paste(missing_outputs, collapse = "\n - "),
+    "\nRun scripts/01_download_data.R through scripts/04_fit_evaluate_models.R ",
+    "in order from the repository root before rendering this report.",
+    call. = FALSE
+  )
+}
 ```
-
 # 1. Summary
 
-This project investigates how accurately restaurant net margins can be predicted using information available when a food order is placed. Using the Global Food Delivery and Restaurant Market 2026 dataset, which contains 8,000 orders across multiple cities, we examine the relationship between order characteristics, including order value, discounts, delivery distance, restaurant price tier, and order channel, and estimated restaurant net margin. We use regression modelling, comparing a mean baseline, multiple linear regression, and ridge regression, with root mean squared error (RMSE) as the primary evaluation metric. The dataset contains substantial variation in estimated margins, including some loss-making orders, suggesting that profitability prediction may provide useful business insights. However, the predictive performance must be established using the held out test data. The main limitations are that the dataset contains estimated rather than observed financial margins, may reflect synthetic or rule-based relationships, and does not include detailed restaurant operating costs.
+This project investigates how accurately restaurant net margins can be predicted using information available when a food order is placed. Using the Global Food Delivery and Restaurant Market 2026 dataset, which contains 8,000 orders across multiple cities, we examine the relationship between order characteristics, including order value, discounts, delivery distance, restaurant price tier, and order channel, and estimated restaurant net margin. We use regression modelling, comparing a mean baseline, multiple linear regression, and ridge regression, with root mean squared error (RMSE) as the primary evaluation metric. The dataset contains substantial variation in estimated margins, including some loss-making orders, suggesting that profitability prediction may provide useful business insights. Predictive performance is assessed using the held-out test data after cross-validation-based model selection. The main limitations are that the dataset contains estimated rather than observed financial margins, may reflect synthetic or rule-based relationships, and does not include detailed restaurant operating costs.
 
 # 2. Introduction
 
@@ -95,44 +121,19 @@ The objective is to estimate this value using the selected order characteristics
 
 ### **3.1 Data Source and Download**
 
-The dataset was obtained from Kaggle and downloaded directly from its original source using the Kaggle dataset download endpoint. The downloaded file was stored in the `data/raw/` directory to preserve the original dataset. The analysis was conducted using R, with the `tidyverse` package for data manipulation and visualization and the `glmnet` package for ridge regression.
+The dataset was obtained from Kaggle using the Kaggle dataset download endpoint. The downloaded file was stored in the `data/raw/` directory to preserve the original dataset. The analysis was conducted using R, with the `tidyverse` package for data manipulation and visualization and the `glmnet` package for ridge regression.
 
-The original dataset was imported into R using the `read_csv()` function. The processed training and test datasets were subsequently saved in the `data/processed/` directory to maintain a reproducible data workflow.
+The data-preparation script imports the original dataset with `read_csv()` and saves the processed training and test data in `data/processed/`. Separate R scripts write the exploratory and modeling outputs under `results/`, which this report displays.
 
-## Data
-
-We use the [Global Food Delivery & Restaurant Market 2026 dataset](https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026). Our target is estimated restaurant net margin per order, measured in US dollars.
-
-```{r}
-# Create data folders.
-dir.create("../data/raw", recursive = TRUE, showWarnings = FALSE)
-dir.create("../data/processed", recursive = TRUE, showWarnings = FALSE)
-
-# Download and extract the data.
-
-url <- "https://www.kaggle.com/api/v1/datasets/download/luthfimuthathohirin/global-food-delivery-restaurant-market-2026"
-raw_file <- "../data/raw/global_food_delivery_enriched_market_2026.csv"
-if (!file.exists(raw_file)) {
-  zip_file <- tempfile(fileext = ".zip")
-  download.file(url, zip_file, mode = "wb")
-  unzip(zip_file, exdir = "../data/raw")
-}
-
-
-```
-
-```{r}
-# Read the data.
-orders <- read_csv(raw_file, show_col_types = FALSE)
-```
+**Reproducible pipeline:** The raw dataset is downloaded by `scripts/01_download_data.R` and prepared by `scripts/02_clean_split_data.R`. The exploratory analysis and regression modeling are performed by `scripts/03_exploratory_analysis.R` and `scripts/04_fit_evaluate_models.R`, respectively. These scripts save all figures as PNG files and tables as CSV files in `results/`. This report reads those saved outputs; it does not re-run the analyses when rendered. Run the scripts in numerical order from the repository root before rendering this Quarto document.
 
 ### **3.2 Data Cleaning and Preprocessing**
 
-The dataset was inspected to understand its structure, variable types, and completeness. Missing values were examined using column wise counts, and duplicate order identifiers were checked to identify potential repeated observations.
+The dataset was inspected to understand its structure, variable types, and completeness. The data-preparation script validates the required columns and checks for missing observations in the selected variables; the EDA script saves the training-data variable types and missing-value counts to a CSV table.
 
 The analysis retained the selected explanatory variables and the estimated restaurant net margin response variable. Identifiers and variables that could introduce information leakage, such as customer satisfaction outcomes and post-order delivery measurements, were excluded.
 
-Categorical variables were retained as factors for regression modelling, while numerical variables were used in their original measurement units. No imputation was required if the training data contained no missing observations.
+Categorical predictors were encoded in the regression design matrices, while numerical predictors were used in their original measurement units. The data-preparation script requires complete observations in the selected columns; no imputation is performed.
 
 ### **3.3 Feature Selection**
 
@@ -144,8 +145,6 @@ These variables represent financial, geographical, operational, and market-relat
 
 Variables such as actual delivery time, customer rating, customer satisfaction tier, and customer satisfaction drivers were excluded because they may only become available after an order has been completed. Derived variables and narrative descriptions were also excluded to reduce redundancy and potential information leakage.
 
-## Analysis
-
 ### **3.4 Training and Test Data Split**
 
 The original dataset was randomly divided into training and test sets using an 80:20 split. This resulted in 6,400 observations for training and 1,600 observations for testing.
@@ -154,36 +153,12 @@ The split was performed before exploratory data analysis and preprocessing to en
 
 The training dataset was used for exploratory analysis, model development, and cross-validation. The test dataset was reserved for the final evaluation of predictive performance.
 
-```{r}
-# Split before exploration and preprocessing.
-set.seed(522)
-train_rows <- sample(seq_len(nrow(orders)), size = floor(0.8 * nrow(orders)))
-orders_train <- orders |> slice(train_rows)
-orders_test <- orders |> slice(-train_rows)
-```
+The split script saves the selected 11 predictors and target in `data/processed/orders_train.csv` (6,400 rows) and `data/processed/orders_test.csv` (1,600 rows). The EDA and model-training scripts read these files without recreating the split.
 
-```{r}
-# Keep original order-time predictors and the target.
-columns <- c(
-  "metro_city", "cuisine_category", "order_channel", "order_value_usd",
-  "discount_applied_usd", "delivery_distance_km", "estimated_prep_time_min",
-  "delivery_fee_usd", "restaurant_price_tier", "is_peak_hour",
-  "weather_condition", "estimated_restaurant_net_margin_usd"
-)
-orders_train <- orders_train |>
-  select(all_of(columns))
-orders_test <- orders_test |>
-  select(all_of(columns))
 
-colSums(is.na(orders_train))
-```
 
-```{r}
-write_csv(orders_train, "../data/processed/orders_train.csv")
-write_csv(orders_test, "../data/processed/orders_test.csv")
-```
 
-# 4 . Results & Discussion
+# 4. Results & Discussion
 
 ## Training data exploration
 
@@ -196,41 +171,33 @@ Descriptive statistics, including the mean, median, minimum, maximum, and standa
 Categorical variables were summarized to understand the distribution of orders across cities, cuisines, ordering channels, restaurant price tiers, and weather conditions.
 
 ```{r}
-data.frame(
-  Variable = names(orders_train),
-  Type = sapply(orders_train, class),
-  Missing = colSums(is.na(orders_train))
+#| label: display-variable-summary
+#| echo: false
+knitr::kable(
+  readr::read_csv("../results/tables/variable_summary.csv", show_col_types = FALSE),
+  digits = 3
 )
 ```
-
 Table 1. Training-data types and missing values.
 
 ```{r}
-categorical <- c("metro_city", "cuisine_category", "order_channel",
-                 "restaurant_price_tier", "is_peak_hour", "weather_condition")
-category_counts <- orders_train |>
-  select(all_of(categorical)) |>
-  mutate(across(everything(), as.character)) |>
-  pivot_longer(everything(), names_to = "Variable", values_to = "Category") |>
-  count(Variable, Category, name = "Orders")
-category_counts
+#| label: display-category-counts
+#| echo: false
+knitr::kable(
+  readr::read_csv("../results/tables/category_counts.csv", show_col_types = FALSE),
+  digits = 3
+)
 ```
-
 Table 2. Category counts in the training data.
 
 ```{r}
-margin <- orders_train$estimated_restaurant_net_margin_usd
-data.frame(
-  Orders = length(margin),
-  Minimum_USD = min(margin),
-  Median_USD = median(margin),
-  Mean_USD = mean(margin),
-  Maximum_USD = max(margin),
-  Negative_orders = sum(margin < 0),
-  Negative_percent = 100 * mean(margin < 0)
+#| label: display-margin-summary
+#| echo: false
+knitr::kable(
+  readr::read_csv("../results/tables/margin_summary.csv", show_col_types = FALSE),
+  digits = 3
 )
 ```
-
 Table 3. Estimated net margin in the training data.
 
 ### **Data Visualization**
@@ -240,45 +207,27 @@ Several visualizations were created to investigate the characteristics of restau
 A histogram was used to examine the distribution of estimated restaurant net margins and identify whether the data contained negative values or unusually high margins.
 
 ```{r}
+#| label: fig-margin-histogram
 #| fig-cap: "Distribution of estimated restaurant net margin in the training data."
-#| fig-width: 7
-#| fig-height: 4
-ggplot(orders_train, aes(x = estimated_restaurant_net_margin_usd)) +
-  geom_histogram(bins = 30, fill = "steelblue", colour = "white") +
-  geom_vline(xintercept = 0, linetype = "dashed") +
-  labs(x = "Estimated net margin (USD)", y = "Number of orders")
+#| echo: false
+knitr::include_graphics("../results/figures/margin_histogram.png")
 ```
-
 Scatterplots were used to investigate the relationships between order value, discount amount, and estimated restaurant net margin. These visualizations helped identify potential linear relationships and unusual observations.
 
 ```{r}
+#| label: fig-margin-scatterplots
 #| fig-cap: "Estimated net margin versus order value and discount in the training data."
-#| fig-width: 9
-#| fig-height: 4
-orders_train |>
-  select(estimated_restaurant_net_margin_usd, order_value_usd, discount_applied_usd) |>
-  pivot_longer(c(order_value_usd, discount_applied_usd),
-               names_to = "Predictor", values_to = "Value") |>
-  mutate(Predictor = recode(Predictor, order_value_usd = "Order value",
-                            discount_applied_usd = "Discount")) |>
-  ggplot(aes(x = Value, y = estimated_restaurant_net_margin_usd)) +
-  geom_point(alpha = 0.2, colour = "steelblue", size = 1) +
-  facet_wrap(~ Predictor, scales = "free_x") +
-  labs(x = "Amount (USD)", y = "Estimated net margin (USD)")
+#| echo: false
+knitr::include_graphics("../results/figures/margin_scatterplots.png")
 ```
-
 A box plot was also used to compare estimated restaurant net margins across different ordering channels. This provided an opportunity to examine differences in profitability between online delivery, takeaway or pickup, and dine-in orders.
 
 ```{r}
+#| label: fig-margin-by-channel
 #| fig-cap: "Estimated net margin by order channel in the training data."
-#| fig-width: 8
-#| fig-height: 4
-ggplot(orders_train,
-       aes(x = estimated_restaurant_net_margin_usd, y = order_channel)) +
-  geom_boxplot(fill = "lightblue", outlier.alpha = 0.3) +
-  labs(x = "Estimated net margin (USD)", y = "Order channel")
+#| echo: false
+knitr::include_graphics("../results/figures/margin_by_channel.png")
 ```
-
 ## **Regression Models**
 
 Three regression approaches were considered to predict estimated restaurant net margin.
@@ -292,25 +241,13 @@ A mean baseline model was used as a reference point. It predicts the average res
 This model provides a simple benchmark against which more complex regression models can be compared.
 
 ```{r}
-set.seed(522)
-folds <- sample(rep(1:5, length.out = nrow(orders_train)))
-dummy_rmse <- numeric(5)
-
-for (i in 1:5) {
-  train_margin <- orders_train$estimated_restaurant_net_margin_usd[folds != i]
-  validation_margin <- orders_train$estimated_restaurant_net_margin_usd[folds == i]
-
-  prediction <- mean(train_margin)
-  dummy_rmse[i] <- sqrt(mean((validation_margin - prediction)^2))
-}
-
-data.frame(
-  Model = "Mean baseline",
-  Mean_RMSE_USD = mean(dummy_rmse),
-  SD_RMSE_USD = sd(dummy_rmse)
+#| label: display-cv-baseline
+#| echo: false
+knitr::kable(
+  readr::read_csv("../results/tables/cv_baseline.csv", show_col_types = FALSE),
+  digits = 3
 )
 ```
-
 Table 4. Five-fold cross-validation performance of the dummy model.
 
 ## Linear regression :
@@ -320,26 +257,13 @@ Multiple linear regression was used to estimate the relationship between estimat
 The model includes both numerical and categorical predictors. It was selected because it provides an interpretable approach for understanding how different order characteristics are associated with the predicted response variable.
 
 ```{r}
-linear_rmse <- numeric(5)
-
-for (i in 1:5) {
-  fold_train <- orders_train |> filter(folds != i)
-  fold_validation <- orders_train |> filter(folds == i)
-
-  linear_model <- lm(estimated_restaurant_net_margin_usd ~ ., data = fold_train)
-  predictions <- predict(linear_model, newdata = fold_validation)
-  linear_rmse[i] <- sqrt(mean(
-    (fold_validation$estimated_restaurant_net_margin_usd - predictions)^2
-  ))
-}
-
-data.frame(
-  Model = c("Mean baseline", "Linear regression"),
-  Mean_RMSE_USD = c(mean(dummy_rmse), mean(linear_rmse)),
-  SD_RMSE_USD = c(sd(dummy_rmse), sd(linear_rmse))
+#| label: display-cv-linear
+#| echo: false
+knitr::kable(
+  readr::read_csv("../results/tables/cv_linear.csv", show_col_types = FALSE),
+  digits = 3
 )
 ```
-
 Table 5. Model performance using the same five cross-validation folds.
 
 ## Ridge regression :
@@ -351,56 +275,36 @@ The `glmnet` package was used to fit the ridge regression models. Different valu
 Regularization is particularly useful when predictors are correlated or when a model contains several explanatory variables
 
 ```{r}
-lambdas <- 10^seq(2, -5, by = -1)
-ridge_rmse <- matrix(NA_real_, nrow = 5, ncol = length(lambdas))
-
-for (i in 1:5) {
-  fold_train <- orders_train |> filter(folds != i)
-  fold_validation <- orders_train |> filter(folds == i)
-
-  # Use training categories to encode both datasets.
-  encoding <- lm(estimated_restaurant_net_margin_usd ~ ., data = fold_train)
-  x_train <- model.matrix(encoding)[, -1]
-  x_validation <- model.matrix(
-    delete.response(terms(encoding)), data = fold_validation,
-    contrasts.arg = encoding$contrasts, xlev = encoding$xlevels
-  )[, -1]
-
-  ridge_model <- glmnet(
-    x_train, fold_train$estimated_restaurant_net_margin_usd,
-    alpha = 0, lambda = lambdas, standardize = TRUE
-  )
-  predictions <- predict(ridge_model, newx = x_validation, s = lambdas)
-  ridge_rmse[i, ] <- sqrt(colMeans(
-    (predictions - fold_validation$estimated_restaurant_net_margin_usd)^2
-  ))
-}
-
-ridge_results <- data.frame(
-  Lambda = lambdas,
-  Mean_RMSE_USD = colMeans(ridge_rmse),
-  SD_RMSE_USD = apply(ridge_rmse, 2, sd)
+#| label: display-ridge-grid
+#| echo: false
+knitr::kable(
+  readr::read_csv("../results/tables/ridge_grid.csv", show_col_types = FALSE),
+  digits = 6
 )
-ridge_results |> arrange(Mean_RMSE_USD)
 ```
-
 Table 6. Ridge penalties compared using five-fold cross-validation.
 
 ## Model comparison
 
 ```{r}
-best_ridge <- ridge_results |> slice_min(Mean_RMSE_USD, n = 1, with_ties = FALSE)
-best_lambda <- best_ridge$Lambda
-
-model_comparison <- data.frame(
-  Model = c("Mean baseline", "Linear regression", "Ridge regression"),
-  Mean_RMSE_USD = c(mean(dummy_rmse), mean(linear_rmse), best_ridge$Mean_RMSE_USD),
-  SD_RMSE_USD = c(sd(dummy_rmse), sd(linear_rmse), best_ridge$SD_RMSE_USD)
+#| label: display-model-comparison
+#| echo: false
+knitr::kable(
+  readr::read_csv("../results/tables/model_comparison.csv", show_col_types = FALSE),
+  digits = 3
 )
-model_comparison |> arrange(Mean_RMSE_USD)
-best_lambda
 ```
 
+**Ridge penalty selected by training-data cross-validation:**
+
+```{r}
+#| label: display-best-lambda
+#| echo: false
+knitr::kable(
+  readr::read_csv("../results/tables/best_lambda.csv", show_col_types = FALSE),
+  digits = 7
+)
+```
 Table 7. Comparison of the three models on the same training-data folds.
 
 ## Final test evaluation:
@@ -416,67 +320,23 @@ The coefficient of determination (R-squared) was used to examine the proportion 
 Model selection was performed using five-fold cross-validation within the training dataset. The final test data set was used only after model selection to obtain an independent estimate of predictive performance. This separation is important because allowing test information to influence modelling decisions can result in overly optimistic performance estimates
 
 ```{r}
-final_model <- lm(estimated_restaurant_net_margin_usd ~ ., data = orders_train)
-test_predictions <- predict(final_model, newdata = orders_test)
-dummy_predictions <- rep(mean(orders_train$estimated_restaurant_net_margin_usd),
-                         nrow(orders_test))
-test_margin <- orders_test$estimated_restaurant_net_margin_usd
-
-x_train <- model.matrix(estimated_restaurant_net_margin_usd ~ ., data = orders_train)[, -1]
-y_train <- orders_train$estimated_restaurant_net_margin_usd
-x_test <- model.matrix(estimated_restaurant_net_margin_usd ~ ., data = orders_test)[, -1]
-
-final_ridge <- glmnet(x_train, y_train, alpha = 0, lambda = best_lambda)
-ridge_predictions <- as.numeric(predict(final_ridge, newx = x_test, s = best_lambda))
-
-score_model <- function(predictions) {
-  data.frame(
-    RMSE_USD = sqrt(mean((test_margin - predictions)^2)),
-    MAE_USD = mean(abs(test_margin - predictions)),
-    R_squared = 1 - sum((test_margin - predictions)^2) /
-      sum((test_margin - mean(test_margin))^2)
-  )
-}
-
-test_scores <- bind_rows(
-  cbind(Model = "Mean baseline", score_model(dummy_predictions)),
-  cbind(Model = "Linear regression", score_model(test_predictions)),
-  cbind(Model = "Ridge regression", score_model(ridge_predictions))
+#| label: display-test-scores
+#| echo: false
+knitr::kable(
+  readr::read_csv("../results/tables/test_scores.csv", show_col_types = FALSE),
+  digits = 3
 )
-
-test_scores
 ```
-
 Table 8. Final performance on the held-out test orders.
 
 This is your **Actual vs. Predicted Net Margin** plot below. Overall, it suggests that both regression models are predicting the target much more accurately than the dummy baseline.
 
 ```{r}
+#| label: fig-actual-vs-predicted
 #| fig-cap: "Test predictions from all three models. The dashed line represents perfect predictions. Linear and Ridge predictions nearly overlap; Ridge uses the penalty selected by training-data cross-validation."
-#| fig-width: 8
-#| fig-height: 6
-data.frame(
-  actual_margin = test_margin,
-  `Dummy baseline` = dummy_predictions,
-  `Linear regression` = test_predictions,
-  `Ridge regression` = ridge_predictions,
-  check.names = FALSE
-) |>
-  pivot_longer(-actual_margin, names_to = "Model", values_to = "Prediction") |>
-  ggplot(aes(x = actual_margin, y = Prediction, colour = Model, shape = Model)) +
-  geom_point(alpha = 0.5, size = 1.5) +
-  scale_colour_manual(values = c("Dummy baseline" = "#009E73",
-                                 "Linear regression" = "#0072B2",
-                                 "Ridge regression" = "#D55E00")) +
-  scale_shape_manual(values = c("Dummy baseline" = 16,
-                                "Linear regression" = 1,
-                                "Ridge regression" = 3)) +
-  geom_abline(intercept = 0, slope = 1, linetype = "dashed") +
-  coord_equal() +
-  theme(legend.position = "bottom") +
-  labs(x = "Dataset-estimated net margin (USD)", y = "Predicted net margin (USD)")
+#| echo: false
+knitr::include_graphics("../results/figures/actual_vs_predicted.png")
 ```
-
 - **Dashed diagonal line:** Perfect predictions. A point on this line means predicted margin equals actual margin.
 
 - **Blue circles: Linear regression:** Most points lie close to the diagonal, indicating strong predictive performance.
@@ -493,7 +353,7 @@ This project investigated whether estimated restaurant net margins could be pred
 
 The exploratory analysis examined the distribution of estimated margins and their relationships with selected explanatory variables. Three regression approaches were considered: a mean baseline, multiple linear regression, and ridge regression.
 
-The final findings will indicate which regression approach provides the most accurate predictions based on the held out test data set. The comparison will also help determine whether including order characteristics improves prediction accuracy compared with simply predicting the average margin.
+The saved held-out test results compare the predictive performance of all three approaches. This comparison helps determine whether including order characteristics improves prediction accuracy compared with simply predicting the average margin.
 
 ### **5.2 Business Implications**
 
