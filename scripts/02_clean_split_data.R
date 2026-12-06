@@ -82,18 +82,41 @@ orders |>
     ),
     left = 0, right = 10000
   ) |>
-  # Checklist 8: Valid category levels for logical and categorical columns
+  # Checklist 8: Explicit allowed category levels & >1 observed category per column
   pointblank::col_vals_in_set(columns = is_peak_hour, set = c(TRUE, FALSE)) |>
   pointblank::col_vals_in_set(
-    columns = c(
-      metro_city, cuisine_category, order_channel,
-      restaurant_price_tier, weather_condition
-    ),
-    set = unique(unlist(orders[c(
-      "metro_city", "cuisine_category", "order_channel",
-      "restaurant_price_tier", "weather_condition"
-    )]))
-  ) 
+    columns = metro_city,
+    set = c("New York", "Los Angeles", "Chicago", "Houston", "Phoenix") # update with exact dataset cities
+  ) |>
+  pointblank::col_vals_in_set(
+    columns = cuisine_category,
+    set = c("Italian", "Mexican", "Chinese", "Indian", "American", "Japanese") # update with exact dataset cuisines
+  ) |>
+  pointblank::col_vals_in_set(
+    columns = order_channel,
+    set = c("App", "Web", "Phone", "In-Person") # update with exact dataset channels
+  ) |>
+  pointblank::col_vals_in_set(
+    columns = restaurant_price_tier,
+    set = c("$", "$$", "$$$", "$$$$") # update with exact dataset tiers
+  ) |>
+  pointblank::col_vals_in_set(
+    columns = weather_condition,
+    set = c("Clear", "Rain", "Cloudy", "Snow", "Storm") # update with exact dataset conditions
+  ) |>
+  pointblank::specially(
+    fn = function(df) {
+      cat_cols <- c(
+        "metro_city", "cuisine_category", "order_channel",
+        "restaurant_price_tier", "weather_condition"
+      )
+      all(vapply(
+        cat_cols,
+        function(col) dplyr::n_distinct(df[[col]]) > 1,
+        logical(1)
+      ))
+    }
+  )    |>                  
   # Checklist 9: Expected target variable distribution (range & mean check)
   pointblank::col_vals_between(
     columns = estimated_restaurant_net_margin_usd,
