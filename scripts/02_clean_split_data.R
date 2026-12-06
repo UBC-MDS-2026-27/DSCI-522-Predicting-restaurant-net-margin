@@ -93,7 +93,7 @@ orders |>
       "metro_city", "cuisine_category", "order_channel",
       "restaurant_price_tier", "weather_condition"
     )]))
-  ) |>
+  ) 
   # Checklist 9: Expected target variable distribution (range & mean check)
   pointblank::col_vals_between(
     columns = estimated_restaurant_net_margin_usd,
