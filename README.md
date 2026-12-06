@@ -8,7 +8,7 @@ Jerry Jin, Afrah Zilani, and Jerry Zeng developed this project.
 
 ## Published report
 
-[Read the complete analysis on GitHub Pages](https://ubc-mds-2026-27.github.io/DSCI522-group-15/).
+[Read the complete analysis on GitHub Pages](https://ubc-mds-2026-27.github.io/DSCI-522-Predicting-restaurant-net-margin/).
 
 ## Project overview
 
@@ -20,15 +20,15 @@ The supplied dataset has 8,000 orders and 26 columns. The analysis selects 11 or
 
 Install [Git](https://git-scm.com/downloads) and [Docker Desktop](https://www.docker.com/products/docker-desktop/) on Windows or macOS. Start Docker Desktop before running the commands below. Use Terminal on macOS or PowerShell on Windows. Internet access is required to download the image and, if the raw CSV is absent, the dataset.
 
-The container supplies R 4.6.1, Quarto, and the R packages recorded in `renv.lock`. You do not need to install R, Quarto, or the project's R packages on your computer.
+The container supplies R 4.6.1, Quarto, and the R packages recorded in `renv.lock`, including `docopt` for command-line arguments and `pointblank` for data validation. You do not need to install R, Quarto, or the project's R packages on your computer.
 
 ## Get the project
 
 Clone the repository and enter its root directory:
 
 ```bash
-git clone https://github.com/UBC-MDS-2026-27/DSCI522-group-15.git
-cd DSCI522-group-15
+git clone https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin.git
+cd DSCI-522-Predicting-restaurant-net-margin
 ```
 
 If you already have a checkout, open its root directory and run `git pull` to get the latest changes. Run all subsequent terminal commands from that directory, which contains `docker-compose.yml`.
@@ -81,9 +81,9 @@ docker compose run --rm analysis-env Rscript scripts/01_download_data.R --url=ht
 
 To intentionally replace an existing raw CSV with a fresh download, append `--overwrite`. For exact reproducibility, keep the committed dataset and verify its checksum as described below.
 
-### 4. Prepare and split the data
+### 4. Validate, prepare, and split the data
 
-The second script selects the 11 predictors and target, checks required columns and missing values, and saves an 80% training / 20% test split using seed `522`:
+The second script checks required columns and missing values, selects the 11 predictors and target, and saves an 80% training / 20% test split using seed `522`:
 
 ```bash
 docker compose run --rm analysis-env Rscript scripts/02_clean_split_data.R --input=data/raw/global_food_delivery_enriched_market_2026.csv --train_output=data/processed/orders_train.csv --test_output=data/processed/orders_test.csv --seed=522
