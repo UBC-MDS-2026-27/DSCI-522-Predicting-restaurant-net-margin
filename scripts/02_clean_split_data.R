@@ -86,29 +86,36 @@ orders |>
   pointblank::col_vals_in_set(columns = is_peak_hour, set = c(TRUE, FALSE)) |>
   pointblank::col_vals_in_set(
     columns = metro_city,
-    set = c("New York", "Los Angeles", "Chicago", "Houston", "Phoenix") # update with exact dataset cities
+    set = c(
+      "Berlin", "Jakarta", "London", "Mumbai", "New York", "Paris",
+      "Sao Paulo", "Seoul", "Singapore", "Sydney", "Tokyo", "Toronto"
+    )
   ) |>
   pointblank::col_vals_in_set(
     columns = cuisine_category,
-    set = c("Italian", "Mexican", "Chinese", "Indian", "American", "Japanese") # update with exact dataset cuisines
+    set = c(
+      "Burgers & Fast Food", "Healthy & Bowls", "Indian & Curries",
+      "Indonesian & Asian Street Food", "Italian & Pizza",
+      "Japanese & Sushi", "Mexican & Tacos"
+    )
   ) |>
   pointblank::col_vals_in_set(
     columns = order_channel,
-    set = c("App", "Web", "Phone", "In-Person") # update with exact dataset channels
+    set = c("Dine-In POS", "Online Delivery App", "Takeaway / Pickup")
   ) |>
   pointblank::col_vals_in_set(
     columns = restaurant_price_tier,
-    set = c("$", "$$", "$$$", "$$$$") # update with exact dataset tiers
+    set = c("$ Budget", "$$ Moderate", "$$$ Premium / Fine Dining")
   ) |>
   pointblank::col_vals_in_set(
     columns = weather_condition,
-    set = c("Clear", "Rain", "Cloudy", "Snow", "Storm") # update with exact dataset conditions
+    set = c("Clear", "Cloudy / Fog", "Heavy Rain / Storm", "Rainy")
   ) |>
   pointblank::specially(
     fn = function(df) {
       cat_cols <- c(
         "metro_city", "cuisine_category", "order_channel",
-        "restaurant_price_tier", "weather_condition"
+        "restaurant_price_tier", "weather_condition", "is_peak_hour"
       )
       all(vapply(
         cat_cols,
@@ -116,7 +123,7 @@ orders |>
         logical(1)
       ))
     }
-  )    |>                  
+  ) |>
   # Checklist 9: Expected target variable distribution (range & mean check)
   pointblank::col_vals_between(
     columns = estimated_restaurant_net_margin_usd,
