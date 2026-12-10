@@ -188,6 +188,26 @@ The four numbered R scripts in `scripts/` download the data, prepare the train/t
 
 `Dockerfile` defines the container, and `docker-compose.yml` selects its image and mounts. `DESCRIPTION` declares exact versions of the project's direct R dependencies and rendering tools; `renv.lock` also pins their transitive dependencies. `.Rprofile` and `renv/` activate the R environment. `.github/workflows/publish-dockerhub.yml` builds and publishes the container image.
 
+
+## Running Tests
+
+The project uses the `testthat` package to test the R functions.
+
+To run all tests inside the Docker analysis environment, execute:
+
+```bash
+docker compose run --rm analysis-env Rscript -e 'testthat::test_dir("tests/testthat")'
+```
+
+To run tests for an individual function, execute:
+
+```bash
+docker compose run --rm analysis-env Rscript -e 'testthat::test_file("tests/testthat/test-summarise-margin.R")'
+```
+
+The tests check normal inputs, edge cases, and invalid inputs to ensure that the functions return correct results and handle errors appropriately.
+
+
 ## Troubleshooting
 
 If Docker is unavailable, start Docker Desktop and retry. If the image cannot be downloaded, check your internet connection and that the image tag in `docker-compose.yml` exists on Docker Hub.
