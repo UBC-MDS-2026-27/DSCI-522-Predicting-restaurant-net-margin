@@ -69,6 +69,37 @@ docker compose pull
 
 Wait for the download to finish before running the scripts. Docker selects the appropriate image for Intel/AMD or ARM computers.
 
+### Run the complete pipeline with Make
+
+After completing the setup and image download above, run the complete analysis,
+render the report, and copy it to `docs/index.html` with:
+
+```bash
+docker compose run --rm analysis-env make all
+```
+
+The Makefile uses GNU Make 4.3 or newer, supplied by the container. It reruns
+steps when their inputs or scripts change, or when an output is missing. Scripts
+that create several outputs run once for the entire group. With no changes, only
+the lightweight publication step runs. The report embeds its figures and other
+resources in its HTML file.
+
+To remove the downloaded CSV and all generated analysis outputs before rebuilding:
+
+```bash
+docker compose run --rm analysis-env make clean
+docker compose run --rm analysis-env make all
+```
+
+Cleanup preserves `docs/` so the published report remains available. Rebuilding
+after cleanup requires internet access to download the dataset again. The current
+repository tracks generated files, so cleanup will show deletions in `git status`
+until those files are rebuilt. To publish an up-to-date report separately, run
+`docker compose run --rm analysis-env make publish`. This updates local files in
+`docs/`; publishing them online still requires committing and pushing those files.
+
+The individual commands below remain available for inspecting a specific step.
+
 ### 3. Download the raw data
 
 Run the following commands in order from the repository root, waiting for each command to finish successfully before continuing. Each command is written on one line so it can be copied into either macOS Terminal or Windows PowerShell.
