@@ -19,6 +19,7 @@ Options:
 " -> doc
 
 args <- docopt::docopt(doc)
+source("R/score_model.R")
 suppressPackageStartupMessages({
   library(tidyverse)
   library(glmnet)
@@ -148,18 +149,10 @@ final_ridge <- glmnet::glmnet(
 ridge_predictions <- as.numeric(stats::predict(final_ridge, newx = x_test,
                                                 s = best_lambda))
 
-score_model <- function(predictions) {
-  data.frame(
-    RMSE_USD = sqrt(mean((test_margin - predictions)^2)),
-    MAE_USD = mean(abs(test_margin - predictions)),
-    R_squared = 1 - sum((test_margin - predictions)^2) /
-      sum((test_margin - mean(test_margin))^2)
-  )
-}
 test_scores <- dplyr::bind_rows(
-  cbind(Model = "Mean baseline", score_model(dummy_predictions)),
-  cbind(Model = "Linear regression", score_model(linear_predictions)),
-  cbind(Model = "Ridge regression", score_model(ridge_predictions))
+  cbind(Model = "Mean baseline", score_model(test_margin, dummy_predictions)),
+  cbind(Model = "Linear regression", score_model(test_margin, linear_predictions)),
+  cbind(Model = "Ridge regression", score_model(test_margin, ridge_predictions))
 )
 readr::write_csv(test_scores, file.path(table_dir, "test_scores.csv"))
 
