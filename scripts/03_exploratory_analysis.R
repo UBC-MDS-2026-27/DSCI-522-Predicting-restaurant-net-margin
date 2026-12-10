@@ -56,14 +56,16 @@ category_counts <- orders_train |>
   dplyr::count(Variable, Category, name = "Orders")
 readr::write_csv(category_counts, file.path(table_dir, "category_counts.csv"))
 
+
 # Table 3: estimated restaurant net margin.
-margin <- orders_train$estimated_restaurant_net_margin_usd
-margin_summary <- tibble::tibble(
-  Orders = length(margin), Minimum_USD = min(margin), Median_USD = median(margin),
-  Mean_USD = mean(margin), SD_USD = sd(margin), Maximum_USD = max(margin),
-  Negative_orders = sum(margin < 0), Negative_percent = 100 * mean(margin < 0)
+source("R/summarise_margin.R")
+
+margin_summary <- summarise_margin(orders_train)
+
+readr::write_csv(
+  margin_summary,
+  file.path(table_dir, "margin_summary.csv")
 )
-readr::write_csv(margin_summary, file.path(table_dir, "margin_summary.csv"))
 
 # Figure 1: distribution of estimated net margin.
 histogram <- ggplot2::ggplot(
