@@ -42,5 +42,13 @@ kaggle.json
 *.swp
 *.swo
 
-# Intentionally track raw/processed data, .qmd source, rendered HTML/PDF,
-# report support assets, .Rprofile, renv.lock, and renv/activate.R.
+# Generated pipeline outputs (recreated with make all).
+/data/processed/
+/results/
+/analysis/*.html
+/analysis/*.pdf
+/analysis/*_files/
+/analysis/*.knit.md
+
+# Keep the original raw dataset, source .qmd/.bib files, and published docs/.
+# Also retain .Rprofile, renv.lock, and renv/activate.R.

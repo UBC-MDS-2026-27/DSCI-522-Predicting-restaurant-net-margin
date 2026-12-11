@@ -26,11 +26,11 @@ $(RAW_DATA): scripts/01_download_data.R
 	Rscript scripts/01_download_data.R --url=$(DATA_URL) --output=$@ --overwrite
 
 # Grouped targets (&:) run each script once for all files it creates, even with -j.
-$(SPLIT_DATA) &: $(RAW_DATA) scripts/02_clean_split_data.R
+$(SPLIT_DATA) &: $(RAW_DATA) scripts/02_clean_split_data.R R/split_orders_train_test.R
 	Rscript scripts/02_clean_split_data.R --input=$(RAW_DATA) --train_output=data/processed/orders_train.csv --test_output=data/processed/orders_test.csv --seed=522
 
 # Exploratory analysis uses only the training split.
-$(EDA_OUTPUTS) &: data/processed/orders_train.csv scripts/03_exploratory_analysis.R
+$(EDA_OUTPUTS) &: data/processed/orders_train.csv scripts/03_exploratory_analysis.R R/summarise_margin.R
 	Rscript scripts/03_exploratory_analysis.R --input=data/processed/orders_train.csv --output_dir=results
 
 # Fit, compare, and evaluate models using the saved train/test split.
@@ -38,14 +38,20 @@ $(MODEL_OUTPUTS) &: $(SPLIT_DATA) scripts/04_fit_evaluate_models.R R/score_model
 	Rscript scripts/04_fit_evaluate_models.R --train=data/processed/orders_train.csv --test=data/processed/orders_test.csv --output_dir=results --seed=522
 
 # The report reads both split files and every generated figure and table.
-$(REPORT): analysis/restaurant-net-margin-prediction.qmd $(SPLIT_DATA) $(EDA_OUTPUTS) $(MODEL_OUTPUTS)
+$(REPORT): analysis/restaurant-net-margin-prediction.qmd analysis/references.bib $(RAW_DATA) $(SPLIT_DATA) $(EDA_OUTPUTS) $(MODEL_OUTPUTS)
 	quarto render analysis/restaurant-net-margin-prediction.qmd --to html
 
 # The report embeds its resources, so the HTML is sufficient for GitHub Pages.
-publish: $(REPORT)
+publish: docs/index.html docs/.nojekyll
+
+docs/index.html: $(REPORT)
 	mkdir -p docs
-	cp $(REPORT) docs/index.html
-	touch docs/.nojekyll
+	cp $(REPORT) $@
+
+# Recreate the Pages marker if missing without copying an unchanged report.
+docs/.nojekyll:
+	mkdir -p docs
+	touch $@
 
 # Remove only known pipeline outputs. Keep docs/ available for GitHub Pages.
 clean:

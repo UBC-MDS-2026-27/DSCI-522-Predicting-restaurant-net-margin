@@ -24,7 +24,26 @@ ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
-</style>
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}</style>
 
 
 <script>/*!
@@ -2308,10 +2327,57 @@ window.Quarto = {
 
 </head>
 
-<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary">1. Summary</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">2. Introduction</a>
+  <ul class="collapse">
+  <li><a href="#background" id="toc-background" class="nav-link" data-scroll-target="#background"><strong>2.1 Background</strong></a></li>
+  <li><a href="#research-motivation-and-significance" id="toc-research-motivation-and-significance" class="nav-link" data-scroll-target="#research-motivation-and-significance"><strong>2.2 Research Motivation and Significance</strong></a></li>
+  <li><a href="#research-question" id="toc-research-question" class="nav-link" data-scroll-target="#research-question"><strong>2.3 Research Question</strong></a></li>
+  <li><a href="#dataset-description" id="toc-dataset-description" class="nav-link" data-scroll-target="#dataset-description"><strong>2.4 Dataset Description</strong></a></li>
+  <li><a href="#target-variable" id="toc-target-variable" class="nav-link" data-scroll-target="#target-variable"><strong>2.5 Target Variable</strong></a></li>
+  </ul></li>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">3. Methods</a>
+  <ul class="collapse">
+  <li><a href="#data-source-and-download" id="toc-data-source-and-download" class="nav-link" data-scroll-target="#data-source-and-download"><strong>3.1 Data Source and Download</strong></a></li>
+  <li><a href="#data-cleaning-and-preprocessing" id="toc-data-cleaning-and-preprocessing" class="nav-link" data-scroll-target="#data-cleaning-and-preprocessing"><strong>3.2 Data Cleaning and Preprocessing</strong></a></li>
+  <li><a href="#feature-selection" id="toc-feature-selection" class="nav-link" data-scroll-target="#feature-selection"><strong>3.3 Feature Selection</strong></a></li>
+  <li><a href="#training-and-test-data-split" id="toc-training-and-test-data-split" class="nav-link" data-scroll-target="#training-and-test-data-split"><strong>3.4 Training and Test Data Split</strong></a></li>
+  <li><a href="#model-evaluation" id="toc-model-evaluation" class="nav-link" data-scroll-target="#model-evaluation"><strong>3.5 Model Evaluation</strong></a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">4. Results</a>
+  <ul class="collapse">
+  <li><a href="#training-data-exploration" id="toc-training-data-exploration" class="nav-link" data-scroll-target="#training-data-exploration">Training data exploration</a>
+  <ul class="collapse">
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis"><strong>Exploratory Data Analysis</strong></a></li>
+  <li><a href="#data-visualization" id="toc-data-visualization" class="nav-link" data-scroll-target="#data-visualization"><strong>Data Visualization</strong></a></li>
+  </ul></li>
+  <li><a href="#regression-models" id="toc-regression-models" class="nav-link" data-scroll-target="#regression-models"><strong>Regression Models</strong></a></li>
+  <li><a href="#dummy-regression-baseline" id="toc-dummy-regression-baseline" class="nav-link" data-scroll-target="#dummy-regression-baseline">Dummy regression baseline :</a></li>
+  <li><a href="#linear-regression" id="toc-linear-regression" class="nav-link" data-scroll-target="#linear-regression">Linear regression :</a></li>
+  <li><a href="#ridge-regression" id="toc-ridge-regression" class="nav-link" data-scroll-target="#ridge-regression">Ridge regression :</a></li>
+  <li><a href="#model-comparison" id="toc-model-comparison" class="nav-link" data-scroll-target="#model-comparison">Model comparison</a></li>
+  <li><a href="#final-test-evaluation" id="toc-final-test-evaluation" class="nav-link" data-scroll-target="#final-test-evaluation">Final Test Evaluation</a></li>
+  </ul></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><strong>5. Discussion</strong></a>
+  <ul class="collapse">
+  <li><a href="#summary-of-key-findings" id="toc-summary-of-key-findings" class="nav-link" data-scroll-target="#summary-of-key-findings"><strong>5.1 Summary of Key Findings</strong></a></li>
+  <li><a href="#business-implications" id="toc-business-implications" class="nav-link" data-scroll-target="#business-implications"><strong>5.2 Business Implications</strong></a></li>
+  <li><a href="#comparison-with-initial-expectations" id="toc-comparison-with-initial-expectations" class="nav-link" data-scroll-target="#comparison-with-initial-expectations"><strong>5.3 Comparison with Initial Expectations</strong></a></li>
+  <li><a href="#assumptions-and-limitations" id="toc-assumptions-and-limitations" class="nav-link" data-scroll-target="#assumptions-and-limitations"><strong>5.4 Assumptions and Limitations</strong></a></li>
+  <li><a href="#future-research-directions" id="toc-future-research-directions" class="nav-link" data-scroll-target="#future-research-directions"><strong>5.5 Future Research Directions</strong></a></li>
+  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+</div>
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -2341,21 +2407,24 @@ window.Quarto = {
 
 <section id="summary" class="level1">
 <h1>1. Summary</h1>
-<p>This project investigates how accurately restaurant net margins can be predicted using information available when a food order is placed. Using the Global Food Delivery and Restaurant Market 2026 dataset, which contains 8,000 orders across multiple cities, we examine the relationship between order characteristics, including order value, discounts, delivery distance, restaurant price tier, and order channel, and estimated restaurant net margin. We use regression modelling, comparing a mean baseline, multiple linear regression, and ridge regression, with root mean squared error (RMSE) as the primary evaluation metric. The dataset contains substantial variation in estimated margins, including some loss-making orders, suggesting that profitability prediction may provide useful business insights. Predictive performance is assessed using the held-out test data after cross-validation-based model selection. The main limitations are that the dataset contains estimated rather than observed financial margins, may reflect synthetic or rule-based relationships, and does not include detailed restaurant operating costs.</p>
+<p>This project investigates whether an order’s estimated restaurant net margin can be predicted using information available when a food order is placed. Accurate predictions may help restaurants assess profitability and make more informed pricing and promotional decisions.</p>
+<p>Using 8,000 orders from the Global Food Delivery and Restaurant Market 2026 dataset, we compared a mean-prediction baseline, multiple linear regression, and ridge regression. Model selection used five-fold cross-validation on the training data, followed by evaluation on a held-out test set.</p>
+<p>The best-performing regression model achieved a test RMSE of approximately 1.07 USD, compared with approximately 10.79 USD for the baseline, and an R² of approximately 0.99. These results suggest that order characteristics can predict the dataset’s estimated margins substantially more accurately than simply predicting the training-set mean.</p>
+<p>However, the target represents estimated rather than independently verified restaurant profitability. The results may also reflect how the dataset’s margins were constructed, limiting their generalizability to real restaurant operations.</p>
 </section>
 <section id="introduction" class="level1">
 <h1>2. Introduction</h1>
 <p>How accurately can we predict an order’s estimated restaurant net margin in US dollars using information available when the order is placed?</p>
 <section id="background" class="level3">
 <h3 class="anchored" data-anchor-id="background"><strong>2.1 Background</strong></h3>
-<p>The growth of online food delivery platforms has changed how restaurants receive orders and interact with customers. Restaurants can now receive orders through delivery applications, takeaway services, and dinein point of sale systems. Although these channels create additional revenue opportunities, they also introduce different costs and financial considerations.</p>
+<p>The growth of online food delivery platforms has changed how restaurants receive orders and interact with customers. Restaurants can now receive orders through delivery applications, takeaway services, and dine-in point-of-sale (POS) systems. Although these channels create additional revenue opportunities, they also introduce different costs and financial considerations.</p>
 <p>Restaurant profitability depends on several factors, including order value, promotional discounts, delivery-related expenses, restaurant pricing strategies, and operational conditions. For example, a restaurant may receive a large number of orders but generate relatively low margins if it offers substantial discounts or incurs high fulfilment costs. Similarly, restaurants operating in different cities or cuisine categories may experience different revenue and cost structures.</p>
 <p>Data analysis and predictive modelling can help businesses understand these relationships. Regression models are particularly useful when the objective is to estimate a continuous numerical outcome, such as the expected net margin from an individual order.</p>
 </section>
 <section id="research-motivation-and-significance" class="level3">
 <h3 class="anchored" data-anchor-id="research-motivation-and-significance"><strong>2.2 Research Motivation and Significance</strong></h3>
 <p>Understanding restaurant profitability is important for both restaurant owners and food delivery platforms. Restaurants need to determine whether their pricing strategies, promotional campaigns, and order channels contribute positively to their financial performance.</p>
-<p>Predicting order level margins could help businesses identify orders that are likely to generate lower returns. This information could support decisions about discount allocation, pricing adjustments, and the selection of appropriate promotional strategies.</p>
+<p>Predicting order-level margins could help businesses identify orders that are likely to generate lower returns. This information could support decisions about discount allocation, pricing adjustments, and the selection of appropriate promotional strategies.</p>
 <p>Furthermore, identifying relationships between order characteristics and estimated profitability can provide insights into differences between cities, restaurant categories, and ordering channels. Rather than relying exclusively on historical averages, predictive modelling provides an opportunity to estimate financial outcomes using multiple order characteristics simultaneously.</p>
 <p>This project therefore applies regression techniques to investigate whether information available at the time an order is placed can provide useful predictions of restaurant net margin.</p>
 </section>
@@ -2367,7 +2436,7 @@ window.Quarto = {
 </section>
 <section id="dataset-description" class="level3">
 <h3 class="anchored" data-anchor-id="dataset-description"><strong>2.4 Dataset Description</strong></h3>
-<p>The analysis uses the <a href="https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026/data"><strong><em>Global Food Delivery and Restaurant Market 2026</em></strong></a> dataset, published by Luthfi Muthathohirin on Kaggle. The dataset is publicly available through Kaggle and contains 8,000 food delivery orders represented by 26 variables. Each row represents an individual restaurant order, rather than a restaurant or customer. The dataset includes information about geographical markets, cuisine categories, ordering channels, order values, discounts, delivery conditions, customer ratings, and estimated restaurant profitability.</p>
+<p>The analysis uses the <a href="https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026/data"><strong><em>Global Food Delivery and Restaurant Market 2026</em></strong></a> dataset, published by Luthfi Muthathohirin on Kaggle.<span class="citation" data-cites="muthathohirin2026">(<a href="#ref-muthathohirin2026" role="doc-biblioref">Muthathohirin 2026</a>)</span> The dataset is publicly available through Kaggle and contains 8,000 food delivery orders represented by 26 variables. Each row represents an individual restaurant order, rather than a restaurant or customer. The dataset includes information about geographical markets, cuisine categories, ordering channels, order values, discounts, delivery conditions, customer ratings, and estimated restaurant profitability.</p>
 <p>The dataset includes both numerical and categorical variables. Numerical variables include order value, discount amount, delivery distance, preparation time, delivery fee, and estimated restaurant net margin. Categorical variables include metropolitan city, cuisine category, order channel, restaurant price tier, and weather condition.</p>
 <p>For this analysis, we use the following explanatory variables:</p>
 <ul>
@@ -2397,13 +2466,13 @@ window.Quarto = {
 <h1>3. Methods</h1>
 <section id="data-source-and-download" class="level3">
 <h3 class="anchored" data-anchor-id="data-source-and-download"><strong>3.1 Data Source and Download</strong></h3>
-<p>The dataset was obtained from Kaggle using the Kaggle dataset download endpoint. The downloaded file was stored in the <code>data/raw/</code> directory to preserve the original dataset. The analysis was conducted using R, with the <code>tidyverse</code> package for data manipulation and visualization and the <code>glmnet</code> package for ridge regression.</p>
-<p>The data-preparation script imports the original dataset with <code>read_csv()</code> and saves the processed training and test data in <code>data/processed/</code>. Separate R scripts write the exploratory and modeling outputs under <code>results/</code>, which this report displays.</p>
-<p><strong>Reproducible pipeline:</strong> The raw dataset is downloaded by <code>scripts/01_download_data.R</code> and prepared by <code>scripts/02_clean_split_data.R</code>. The exploratory analysis and regression modeling are performed by <code>scripts/03_exploratory_analysis.R</code> and <code>scripts/04_fit_evaluate_models.R</code>, respectively. These scripts save all figures as PNG files and tables as CSV files in <code>results/</code>. This report reads those saved outputs; it does not re-run the analyses when rendered. Run the scripts in numerical order from the repository root before rendering this Quarto document.</p>
+<p>The analysis was conducted using R <span class="citation" data-cites="rcore2026">(<a href="#ref-rcore2026" role="doc-biblioref">R Core Team 2026</a>)</span>, with the <code>tidyverse</code> package for data manipulation and visualization <span class="citation" data-cites="wickham2019">(<a href="#ref-wickham2019" role="doc-biblioref">Wickham et al. 2019</a>)</span> and the <code>glmnet</code> package for ridge regression <span class="citation" data-cites="friedman2010">(<a href="#ref-friedman2010" role="doc-biblioref">Friedman et al. 2010</a>)</span>.</p>
+<p>The data-preparation script imports the original dataset with <code>read_csv()</code> and saves the processed training and test data in <code>data/processed/</code>. Separate R scripts write the exploratory and modelling outputs under <code>results/</code>, which this report displays.</p>
+<p><strong>Reproducible pipeline:</strong> The raw dataset is downloaded by <code>scripts/01_download_data.R</code> and prepared by <code>scripts/02_clean_split_data.R</code>. The exploratory analysis and regression modelling are performed by <code>scripts/03_exploratory_analysis.R</code> and <code>scripts/04_fit_evaluate_models.R</code>, respectively. These scripts save all figures as PNG files and tables as CSV files in <code>results/</code>. This report reads those saved outputs; it does not re-run the analyses when rendered. Run the scripts in numerical order from the repository root before rendering this Quarto document.</p>
 </section>
 <section id="data-cleaning-and-preprocessing" class="level3">
 <h3 class="anchored" data-anchor-id="data-cleaning-and-preprocessing"><strong>3.2 Data Cleaning and Preprocessing</strong></h3>
-<p>The dataset was inspected to understand its structure, variable types, and completeness. The data-preparation script validates the required columns and checks for missing observations in the selected variables; the EDA script saves the training-data variable types and missing-value counts to a CSV table.</p>
+<p>The data-preparation script used the pointblank package for column-schema, missing-value, and data-quality checks <span class="citation" data-cites="pointblank">(<a href="#ref-pointblank" role="doc-biblioref">Iannone et al. 2026</a>)</span>. The dataset was inspected to understand its structure, variable types, and completeness. The data-preparation script validates the required columns and checks for missing observations in the selected variables; the EDA script saves the training-data variable types and missing-value counts to a CSV table.</p>
 <p>The analysis retained the selected explanatory variables and the estimated restaurant net margin response variable. Identifiers and variables that could introduce information leakage, such as customer satisfaction outcomes and post-order delivery measurements, were excluded.</p>
 <p>Categorical predictors were encoded in the regression design matrices, while numerical predictors were used in their original measurement units. The data-preparation script requires complete observations in the selected columns; no imputation is performed.</p>
 </section>
@@ -2421,9 +2490,18 @@ window.Quarto = {
 <p>The training dataset was used for exploratory analysis, model development, and cross-validation. The test dataset was reserved for the final evaluation of predictive performance.</p>
 <p>The split script saves the selected 11 predictors and target in <code>data/processed/orders_train.csv</code> (6,400 rows) and <code>data/processed/orders_test.csv</code> (1,600 rows). The EDA and model-training scripts read these files without recreating the split.</p>
 </section>
+<section id="model-evaluation" class="level3">
+<h3 class="anchored" data-anchor-id="model-evaluation"><strong>3.5 Model Evaluation</strong></h3>
+<p>We evaluated three regression approaches: a mean-prediction baseline, multiple linear regression, and ridge regression.</p>
+<p>Root mean squared error (RMSE) was selected as the primary evaluation metric. Because RMSE gives greater weight to larger prediction errors, it is useful for evaluating regression models when large errors are particularly undesirable <span class="citation" data-cites="james2021">(<a href="#ref-james2021" role="doc-biblioref">James et al. 2021</a>)</span>.</p>
+<p>Mean absolute error (MAE) measures the average absolute prediction error in US dollars and provides an easily interpretable measure of typical error.</p>
+<p>R-squared (R²) indicates how well the model explains variation in estimated restaurant net margin relative to predicting the mean. Higher R² indicates better predictive performance.</p>
+<p>We used five-fold cross-validation on the training data to compare models and select the ridge regularization parameter. The held-out test set was used only for final evaluation, ensuring that model selection did not depend on test-set performance.</p>
+<p>We will be using testthat to unit test a single function, summarise_margin(), which computes summary statistics on the estimated_restaurant_net_margin_usd column of an orders data frame. This will be used to test the correctness of the output and validate the inputs.<span class="citation" data-cites="testthat">(<a href="#ref-testthat" role="doc-biblioref">Wickham 2011</a>)</span></p>
 </section>
-<section id="results-discussion" class="level1">
-<h1>4. Results &amp; Discussion</h1>
+</section>
+<section id="results" class="level1">
+<h1>4. Results</h1>
 <section id="training-data-exploration" class="level2">
 <h2 class="anchored" data-anchor-id="training-data-exploration">Training data exploration</h2>
 <section id="exploratory-data-analysis" class="level3">
@@ -2431,9 +2509,16 @@ window.Quarto = {
 <p>Exploratory data analysis was performed using only the training dataset. The analysis examined the distribution of estimated restaurant net margins and investigated the relationships between profitability and selected explanatory variables.</p>
 <p>Descriptive statistics, including the mean, median, minimum, maximum, and standard deviation, were calculated for the response variable. The number and percentage of orders with negative estimated margins were also examined to understand the frequency of potentially loss-making orders.</p>
 <p>Categorical variables were summarized to understand the distribution of orders across cities, cuisines, ordering channels, restaurant price tiers, and weather conditions.</p>
+<p>Tables are displayed using knitr <span class="citation" data-cites="knitr">(<a href="#ref-knitr" role="doc-biblioref">Xie 2026</a>)</span>. <a href="#tbl-variable-summary" class="quarto-xref">Table 1</a> describes the training variables and missing values, <a href="#tbl-category-counts" class="quarto-xref">Table 2</a> reports category frequencies, and <a href="#tbl-margin-summary" class="quarto-xref">Table 3</a> summarises estimated net margins.</p>
 <div class="cell">
+<div id="tbl-variable-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-variable-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 1: Training-data types and missing values.
+</figcaption>
+<div aria-describedby="tbl-variable-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Variable</th>
@@ -2506,10 +2591,18 @@ window.Quarto = {
 </table>
 </div>
 </div>
-<p>Table 1. Training-data types and missing values.</p>
+</figure>
+</div>
+</div>
 <div class="cell">
+<div id="tbl-category-counts" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-category-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 2: Category counts in the training data.
+</figcaption>
+<div aria-describedby="tbl-category-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 36%">
 <col style="width: 51%">
@@ -2678,10 +2771,18 @@ window.Quarto = {
 </table>
 </div>
 </div>
-<p>Table 2. Category counts in the training data.</p>
+</figure>
+</div>
+</div>
 <div class="cell">
+<div id="tbl-margin-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-margin-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 3: Estimated net margin in the training data.
+</figcaption>
+<div aria-describedby="tbl-margin-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 7%">
 <col style="width: 13%">
@@ -2719,12 +2820,14 @@ window.Quarto = {
 </table>
 </div>
 </div>
-<p>Table 3. Estimated net margin in the training data.</p>
+</figure>
+</div>
+</div>
 </section>
 <section id="data-visualization" class="level3">
 <h3 class="anchored" data-anchor-id="data-visualization"><strong>Data Visualization</strong></h3>
 <p>Several visualizations were created to investigate the characteristics of restaurant profitability.</p>
-<p>A histogram was used to examine the distribution of estimated restaurant net margins and identify whether the data contained negative values or unusually high margins.</p>
+<p>The histogram in <a href="#fig-margin-histogram" class="quarto-xref">Figure 1</a> was used to examine the distribution of estimated restaurant net margins and identify whether the data contained negative values or unusually high margins.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-margin-histogram" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2739,7 +2842,7 @@ Figure 1: Distribution of estimated restaurant net margin in the training data.
 </div>
 </div>
 </div>
-<p>Scatterplots were used to investigate the relationships between order value, discount amount, and estimated restaurant net margin. These visualizations helped identify potential linear relationships and unusual observations.</p>
+<p>The scatterplots in <a href="#fig-margin-scatterplots" class="quarto-xref">Figure 2</a> were used to investigate the relationships between order value, discount amount, and estimated restaurant net margin. These visualizations helped identify potential linear relationships and unusual observations.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-margin-scatterplots" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2754,7 +2857,7 @@ Figure 2: Estimated net margin versus order value and discount in the training 
 </div>
 </div>
 </div>
-<p>A box plot was also used to compare estimated restaurant net margins across different ordering channels. This provided an opportunity to examine differences in profitability between online delivery, takeaway or pickup, and dine-in orders.</p>
+<p>The box plot in <a href="#fig-margin-by-channel" class="quarto-xref">Figure 3</a> was used to compare estimated restaurant net margins across different ordering channels. This provided an opportunity to examine differences in profitability between online delivery, takeaway or pickup, and dine-in orders.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-margin-by-channel" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2779,15 +2882,21 @@ Figure 3: Estimated net margin by order channel in the training data.
 <h2 class="anchored" data-anchor-id="dummy-regression-baseline">Dummy regression baseline :</h2>
 <p><strong>Mean baseline model</strong></p>
 <p>A mean baseline model was used as a reference point. It predicts the average restaurant net margin calculated from the training observations for every order in the validation or test dataset.</p>
-<p>This model provides a simple benchmark against which more complex regression models can be compared.</p>
+<p>This model provides a simple benchmark against which more complex regression models can be compared. <a href="#tbl-cv-baseline" class="quarto-xref">Table 4</a> reports its cross-validation performance.</p>
 <div class="cell">
+<div id="tbl-cv-baseline" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cv-baseline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 4: Five-fold cross-validation performance of the dummy model.
+</figcaption>
+<div aria-describedby="tbl-cv-baseline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Model</th>
-<th style="text-align: right;">Mean_RMSE_USD</th>
-<th style="text-align: right;">SD_RMSE_USD</th>
+<th style="text-align: right;">Mean RMSE (USD)</th>
+<th style="text-align: right;">SD of RMSE (USD)</th>
 </tr>
 </thead>
 <tbody>
@@ -2800,20 +2909,29 @@ Figure 3: Estimated net margin by order channel in the training data.
 </table>
 </div>
 </div>
-<p>Table 4. Five-fold cross-validation performance of the dummy model.</p>
+</figure>
+</div>
+</div>
 </section>
 <section id="linear-regression" class="level2">
 <h2 class="anchored" data-anchor-id="linear-regression">Linear regression :</h2>
 <p>Multiple linear regression was used to estimate the relationship between estimated restaurant net margin and multiple explanatory variables simultaneously.</p>
 <p>The model includes both numerical and categorical predictors. It was selected because it provides an interpretable approach for understanding how different order characteristics are associated with the predicted response variable.</p>
+<p><a href="#tbl-cv-linear" class="quarto-xref">Table 5</a> compares linear regression with the baseline on the same cross-validation folds.</p>
 <div class="cell">
+<div id="tbl-cv-linear" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cv-linear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 5: Five-fold cross-validation performance of the linear model.
+</figcaption>
+<div aria-describedby="tbl-cv-linear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Model</th>
-<th style="text-align: right;">Mean_RMSE_USD</th>
-<th style="text-align: right;">SD_RMSE_USD</th>
+<th style="text-align: right;">Mean RMSE (USD)</th>
+<th style="text-align: right;">SD of RMSE (USD)</th>
 </tr>
 </thead>
 <tbody>
@@ -2831,21 +2949,30 @@ Figure 3: Estimated net margin by order channel in the training data.
 </table>
 </div>
 </div>
-<p>Table 5. Model performance using the same five cross-validation folds.</p>
+</figure>
+</div>
+</div>
 </section>
 <section id="ridge-regression" class="level2">
 <h2 class="anchored" data-anchor-id="ridge-regression">Ridge regression :</h2>
 <p>Ridge regression was included as a regularized alternative to ordinary linear regression. It applies an L2 penalty to the regression coefficients, shrinking their magnitude to reduce model complexity and potentially improve generalization.</p>
-<p>The <code>glmnet</code> package was used to fit the ridge regression models. Different values of the regularization parameter, lambda, were evaluated using five-fold cross-validation on the training dataset. The lambda value producing the lowest average validation RMSE was selected.</p>
-<p>Regularization is particularly useful when predictors are correlated or when a model contains several explanatory variables</p>
+<p>The <code>glmnet</code> package was used to fit the ridge regression models. Different values of the regularization parameter, lambda, were evaluated using five-fold cross-validation on the training dataset. The lambda value producing the lowest average validation RMSE was selected.<span class="citation" data-cites="friedman2010">(<a href="#ref-friedman2010" role="doc-biblioref">Friedman et al. 2010</a>)</span></p>
+<p>Regularization is particularly useful when predictors are correlated or when a model contains several explanatory variables.</p>
+<p><a href="#tbl-ridge-grid" class="quarto-xref">Table 6</a> reports cross-validation error for each candidate ridge penalty.</p>
 <div class="cell">
+<div id="tbl-ridge-grid" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ridge-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 6: Five-fold cross-validation performance of the ridge model.
+</figcaption>
+<div aria-describedby="tbl-ridge-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: right;">Lambda</th>
-<th style="text-align: right;">Mean_RMSE_USD</th>
-<th style="text-align: right;">SD_RMSE_USD</th>
+<th style="text-align: right;">Mean RMSE (USD)</th>
+<th style="text-align: right;">SD of RMSE (USD)</th>
 </tr>
 </thead>
 <tbody>
@@ -2893,18 +3020,27 @@ Figure 3: Estimated net margin by order channel in the training data.
 </table>
 </div>
 </div>
-<p>Table 6. Ridge penalties compared using five-fold cross-validation.</p>
+</figure>
+</div>
+</div>
 </section>
 <section id="model-comparison" class="level2">
 <h2 class="anchored" data-anchor-id="model-comparison">Model comparison</h2>
+<p><a href="#tbl-model-comparison" class="quarto-xref">Table 7</a> compares all three models using their mean cross-validation RMSE.</p>
 <div class="cell">
+<div id="tbl-model-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 7: Five-fold cross-validation comparison of the three regression models.
+</figcaption>
+<div aria-describedby="tbl-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Model</th>
-<th style="text-align: right;">Mean_RMSE_USD</th>
-<th style="text-align: right;">SD_RMSE_USD</th>
+<th style="text-align: right;">Mean RMSE (USD)</th>
+<th style="text-align: right;">SD of RMSE (USD)</th>
 </tr>
 </thead>
 <tbody>
@@ -2927,10 +3063,19 @@ Figure 3: Estimated net margin by order channel in the training data.
 </table>
 </div>
 </div>
-<p><strong>Ridge penalty selected by training-data cross-validation:</strong></p>
+</figure>
+</div>
+</div>
+<p><a href="#tbl-best-lambda" class="quarto-xref">Table 8</a> reports the ridge penalty selected by training-data cross-validation.</p>
 <div class="cell">
+<div id="tbl-best-lambda" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-best-lambda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 8: Ridge regression penalty selected by training-data cross-validation.
+</figcaption>
+<div aria-describedby="tbl-best-lambda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: right;">Best_Lambda</th>
@@ -2944,24 +3089,28 @@ Figure 3: Estimated net margin by order channel in the training data.
 </table>
 </div>
 </div>
-<p>Table 7. Comparison of the three models on the same training-data folds.</p>
+</figure>
+</div>
+</div>
 </section>
 <section id="final-test-evaluation" class="level2">
-<h2 class="anchored" data-anchor-id="final-test-evaluation">Final test evaluation:</h2>
-<p>Root mean squared error (RMSE) was selected as the primary evaluation metric. RMSE measures the average magnitude of prediction errors while assigning greater importance to larger errors because the differences are squared before averaging.</p>
-<p>The metric is expressed in the same units as the response variable, making it interpretable in US dollars. A lower RMSE indicates better predictive performance.</p>
-<p>Mean absolute error (MAE) was also used in the final test evaluation. MAE measures the average absolute difference between predicted and actual estimated margins and is less sensitive to unusually large prediction errors.</p>
-<p>The coefficient of determination (R-squared) was used to examine the proportion of variation in the response variable explained by the model.</p>
-<p>Model selection was performed using five-fold cross-validation within the training dataset. The final test data set was used only after model selection to obtain an independent estimate of predictive performance. This separation is important because allowing test information to influence modelling decisions can result in overly optimistic performance estimates</p>
+<h2 class="anchored" data-anchor-id="final-test-evaluation">Final Test Evaluation</h2>
+<p>After comparing models and selecting the ridge regularization parameter using five-fold cross-validation on the training data, we evaluated the three models on the held-out test set. <a href="#tbl-test-scores" class="quarto-xref">Table 9</a> reports their RMSE, MAE, and R² values. Because the test observations were not used for model selection, these results provide a separate assessment of predictive performance.</p>
 <div class="cell">
+<div id="tbl-test-scores" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-test-scores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 9: Final model performance on held-out test orders.
+</figcaption>
+<div aria-describedby="tbl-test-scores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Model</th>
-<th style="text-align: right;">RMSE_USD</th>
-<th style="text-align: right;">MAE_USD</th>
-<th style="text-align: right;">R_squared</th>
+<th style="text-align: right;">RMSE (USD)</th>
+<th style="text-align: right;">MAE (USD)</th>
+<th style="text-align: right;">R²</th>
 </tr>
 </thead>
 <tbody>
@@ -2987,8 +3136,9 @@ Figure 3: Estimated net margin by order channel in the training data.
 </table>
 </div>
 </div>
-<p>Table 8. Final performance on the held-out test orders.</p>
-<p>This is your <strong>Actual vs. Predicted Net Margin</strong> plot below. Overall, it suggests that both regression models are predicting the target much more accurately than the dummy baseline.</p>
+</figure>
+</div>
+</div>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-actual-vs-predicted" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -3003,6 +3153,7 @@ Figure 4: Test predictions from all three models. The dashed line represents pe
 </div>
 </div>
 </div>
+<p><a href="#fig-actual-vs-predicted" class="quarto-xref">Figure 4</a> compares the predicted and observed estimated net margins for the three models on the held-out test set. The dashed diagonal represents perfect prediction. Linear and ridge regression predictions lie close to this line, while the baseline predicts a constant value. Overall, it suggests that both regression models are predicting the target much more accurately than the dummy baseline.</p>
 <ul>
 <li><p><strong>Dashed diagonal line:</strong> Perfect predictions. A point on this line means predicted margin equals actual margin.</p></li>
 <li><p><strong>Blue circles: Linear regression:</strong> Most points lie close to the diagonal, indicating strong predictive performance.</p></li>
@@ -3017,7 +3168,7 @@ Figure 4: Test predictions from all three models. The dashed line represents pe
 <h3 class="anchored" data-anchor-id="summary-of-key-findings"><strong>5.1 Summary of Key Findings</strong></h3>
 <p>This project investigated whether estimated restaurant net margins could be predicted using characteristics available when a food delivery order is placed. The analysis considered order value, discounts, delivery distance, preparation time, delivery fees, restaurant price tier, ordering channel, and other market related variables.</p>
 <p>The exploratory analysis examined the distribution of estimated margins and their relationships with selected explanatory variables. Three regression approaches were considered: a mean baseline, multiple linear regression, and ridge regression.</p>
-<p>The saved held-out test results compare the predictive performance of all three approaches. This comparison helps determine whether including order characteristics improves prediction accuracy compared with simply predicting the average margin.</p>
+<p>On the held-out test set, the best-performing regression model achieved an RMSE of approximately USD 1.07, compared with USD 10.79 for the mean baseline. Its R² of approximately 0.99 indicates that the model explained nearly all observed variation in the dataset-estimated net margin. Both regression approaches substantially outperformed the baseline, suggesting that the selected order characteristics contain strong predictive information.</p>
 </section>
 <section id="business-implications" class="level3">
 <h3 class="anchored" data-anchor-id="business-implications"><strong>5.2 Business Implications</strong></h3>
@@ -3030,33 +3181,56 @@ Figure 4: Test predictions from all three models. The dashed line represents pe
 <h3 class="anchored" data-anchor-id="comparison-with-initial-expectations"><strong>5.3 Comparison with Initial Expectations</strong></h3>
 <p>The initial expectation was that order value and discount amount would be important predictors of estimated restaurant net margin. Higher-value orders were expected to be associated with higher margins, while larger discounts were expected to reduce the estimated financial return.</p>
 <p>It was also expected that ordering channels, delivery distance, and restaurant price tiers might contribute to differences in profitability.</p>
-<p>The exploratory visualizations and regression coefficients will help determine whether these expectations are supported by the data set. The final interpretation is based on the actual model results rather than assumptions about the direction or strength of these relationships.</p>
+<p>The exploratory analysis showed a strong positive correlation between order value and estimated restaurant net margin (r ≈ 0.983), supporting our initial expectation that higher-value orders would be associated with higher estimated margins. Discount amount also showed a positive correlation (r ≈ 0.481), contrary to our expectation of a negative relationship. However, larger orders may also receive larger discounts, so these correlations alone cannot establish the independent effect of discounts on profitability.</p>
 </section>
 <section id="assumptions-and-limitations" class="level3">
 <h3 class="anchored" data-anchor-id="assumptions-and-limitations"><strong>5.4 Assumptions and Limitations</strong></h3>
 <p>Several limitations should be considered when interpreting the findings.</p>
 <p><strong>First</strong>, the response variable represents estimated restaurant net margin rather than verified financial profit. The dataset does not provide detailed accounting information about ingredient costs, labour expenses, rent, taxes, and other restaurant operating costs. Therefore, the predictions cannot be interpreted as actual restaurant profit.</p>
-<p><strong>Second</strong>, the analysis assumes that the selected explanatory variables are available when an order is placed. This assumption is important because using information generated after order completion could introduce data leakage and produce unrealistically optimistic results.</p>
+<p><strong>Second</strong>, the analysis assumes that the selected explanatory variables are available when an order is placed. This assumption is important because using information generated after order completion could introduce data leakage and produce unrealistically optimistic results.<span class="citation" data-cites="rosenblatt2024">(<a href="#ref-rosenblatt2024" role="doc-biblioref">Rosenblatt et al. 2024</a>)</span></p>
 <p><strong>Third</strong>, the dataset includes orders from different cities and restaurant categories, but it does not provide detailed information about individual restaurant characteristics or their financial operations. Consequently, the model may not capture all factors influencing profitability.</p>
 <p><strong>Fourth</strong>, linear regression assumes that the relationship between the explanatory variables and the response variable can be adequately represented by a linear function. Ridge regression can reduce coefficient magnitudes through regularization, but it does not automatically account for nonlinear relationships.</p>
 <p><strong>Finally</strong>, the dataset’s documentation does not establish whether the estimated margins represent independently observed financial outcomes or values generated through predefined assumptions. This limits the extent to which the findings can be generalized to real-world restaurant operations.</p>
 </section>
 <section id="future-research-directions" class="level3">
-<h3 class="anchored" data-anchor-id="future-research-directions"><strong>5.6 Future Research Directions</strong></h3>
-<p>Future research could improve the analysis by incorporating more detailed restaurant-level financial information, including ingredient costs, labor expenses, packaging costs, platform commissions, and other operating expenses.</p>
+<h3 class="anchored" data-anchor-id="future-research-directions"><strong>5.5 Future Research Directions</strong></h3>
+<p>Future research could improve the analysis by incorporating more detailed restaurant-level financial information, including ingredient costs, labour expenses, packaging costs, platform commissions, and other operating expenses.</p>
 <p>Additional modelling approaches, such as decision tree regression, random forest regression, and gradient boosting, could also be evaluated to determine whether nonlinear models improve prediction accuracy.</p>
 <p>Another possible direction would be to investigate profitability differences across individual cities, cuisine categories, and restaurant price tiers.</p>
-<p>Finally, future studies could use real restaurant transaction and accounting data to validate whether the relationships identified in this data set are also observed in actual business operations.</p>
+<p>Finally, future studies could use real restaurant transaction and accounting data to validate whether the relationships identified in this dataset are also observed in actual business operations.</p>
 </section>
 </section>
 <section id="references" class="level1">
 <h1>References</h1>
-<ol type="1">
-<li><p>Muthathohirin, L. (2026). <em>Global Food Delivery &amp; Restaurant Market 2026</em> [Data set]. Kaggle.</p>
-<p><a href="https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026" class="uri">https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026</a></p></li>
-<li><p>James, G., Witten, D., Hastie, T., &amp; Tibshirani, R. (2021). <em>An introduction to statistical learning: With applications in R</em> (2nd ed.). Springer. <a href="https://link.springer.com/chapter/10.1007/978-1-0716-1418-1_3" class="uri">https://link.springer.com/chapter/10.1007/978-1-0716-1418-1_3</a></p></li>
-<li><p>Rosenblatt, M., Tejavibulya, L., Jiang, R., Noble, S., et al. (2024). Data leakage inflates prediction performance in connectome-based machine learning models. <em>Nature Communications, 15</em>, 1829. <a href="https://www.nature.com/articles/s41467-024-46150-w" class="uri">https://www.nature.com/articles/s41467-024-46150-w</a></p></li>
-</ol>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-friedman2010" class="csl-entry" role="listitem">
+Friedman, Jerome H., Trevor Hastie, and Rob Tibshirani. 2010. <span>“Regularization Paths for Generalized Linear Models via Coordinate Descent.”</span> <em>Journal of Statistical Software</em> 33 (1): 1–22. <a href="https://doi.org/10.18637/jss.v033.i01">https://doi.org/10.18637/jss.v033.i01</a>.
+</div>
+<div id="ref-pointblank" class="csl-entry" role="listitem">
+Iannone, Richard, Mauricio Vargas, and June Choe. 2026. <em>Pointblank: Data Validation and Organization of Metadata for Local and Remote Tables</em>. <a href="https://rstudio.github.io/pointblank/">https://rstudio.github.io/pointblank/</a>.
+</div>
+<div id="ref-james2021" class="csl-entry" role="listitem">
+James, Gareth, Daniela Witten, Trevor Hastie, and Robert Tibshirani. 2021. <em>An Introduction to Statistical Learning: With Applications in <span>R</span></em>. 2nd ed. Springer. <a href="https://doi.org/10.1007/978-1-0716-1418-1">https://doi.org/10.1007/978-1-0716-1418-1</a>.
+</div>
+<div id="ref-muthathohirin2026" class="csl-entry" role="listitem">
+Muthathohirin, Luthfi. 2026. <em><span class="nocase">Global Food Delivery and Restaurant Market 2026</span></em>. Kaggle dataset. <a href="https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026">https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026</a>.
+</div>
+<div id="ref-rcore2026" class="csl-entry" role="listitem">
+R Core Team. 2026. <em><span>R</span>: A Language and Environment for Statistical Computing</em>. R Foundation for Statistical Computing. <a href="https://www.R-project.org/">https://www.R-project.org/</a>.
+</div>
+<div id="ref-rosenblatt2024" class="csl-entry" role="listitem">
+Rosenblatt, Matthew, Link Tejavibulya, Rongtao Jiang, Stephanie Noble, and Dustin Scheinost. 2024. <span>“Data Leakage Inflates Prediction Performance in Connectome-Based Machine Learning Models.”</span> <em>Nature Communications</em> 15: 1829. <a href="https://doi.org/10.1038/s41467-024-46150-w">https://doi.org/10.1038/s41467-024-46150-w</a>.
+</div>
+<div id="ref-testthat" class="csl-entry" role="listitem">
+Wickham, Hadley. 2011. <span>“Testthat: Get Started with Testing.”</span> <em>The R Journal</em> 3: 5–10. <a href="https://journal.r-project.org/articles/RJ-2011-002/">https://journal.r-project.org/articles/RJ-2011-002/</a>.
+</div>
+<div id="ref-wickham2019" class="csl-entry" role="listitem">
+Wickham, Hadley, Mara Averick, Jennifer Bryan, et al. 2019. <span>“Welcome to the <span class="nocase">tidyverse</span>.”</span> <em>Journal of Open Source Software</em> 4 (43): 1686. <a href="https://doi.org/10.21105/joss.01686">https://doi.org/10.21105/joss.01686</a>.
+</div>
+<div id="ref-knitr" class="csl-entry" role="listitem">
+Xie, Yihui. 2026. <em>Knitr: A General-Purpose Package for Dynamic Report Generation in <span>R</span></em>. <a href="https://yihui.org/knitr/">https://yihui.org/knitr/</a>.
+</div>
+</div>
 </section>
 
 </main>
