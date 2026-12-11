@@ -6,15 +6,39 @@
 
 Jerry Jin, Afrah Zilani, and Jerry Zeng developed this project.
 
-## Published report
-
-[Read the complete analysis on GitHub Pages](https://ubc-mds-2026-27.github.io/DSCI-522-Predicting-restaurant-net-margin/).
-
 ## Project overview
 
 The project investigates whether an order's estimated restaurant net margin (in USD) can be predicted from information available when a food delivery order is placed. We use the [Global Food Delivery Restaurant Market 2026 dataset](https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026/data) by Luthfi Muthathohirin.
 
 The supplied dataset has 8,000 orders and 26 columns. The analysis selects 11 order-time predictors and the target, creates a reproducible 80% training / 20% test split (6,400 / 1,600 orders; with random seed `522`), performs exploratory analysis, and compares a mean-prediction baseline, ordinary least-squares linear regression, and ridge regression. Model selection uses five-fold cross-validation on the training set; the held-out test set is used for final evaluation. The target is a *dataset-estimated* margin, not a verified accounting measure of realized restaurant profit.
+
+## Published report
+
+[Read the full analysis report](https://ubc-mds-2026-27.github.io/DSCI-522-Predicting-restaurant-net-margin/).
+
+## Key Findings
+
+We compared three regression approaches to predict estimated
+restaurant net margin: a mean-prediction baseline, ordinary
+linear regression, and ridge regression.
+
+The best-performing model achieved the following results
+on the held-out test dataset:
+
+- **RMSE:** 1.07 USD
+- **MAE:** 0.68 USD
+- **R²:** 0.99
+
+Order value showed a strong positive correlation with
+estimated restaurant net margin (r ≈ 0.983).
+
+Because the target represents estimated rather than
+verified restaurant profit, these findings should
+be interpreted with caution.
+
+## AI use statement
+
+ChatGPT assisted with debugging, documentation structure and wording, and preparation of the dependency declaration. AI-generated suggestions were reviewed before incorporation into the project. The team remains responsible for the correctness of the analysis, results, and submitted code.
 
 ## Requirements
 
@@ -182,12 +206,47 @@ Get-FileHash -Algorithm SHA256 data/raw/global_food_delivery_enriched_market_202
 
 If Kaggle changes the dataset, a new download may not match. Use the original CSV committed in this repository for exact reproducibility.
 
-## Repository structure
 
-The four numbered R scripts in `scripts/` download the data, prepare the train/test split, generate exploratory outputs, and fit and evaluate models. Raw and processed CSVs live in `data/raw/` and `data/processed/`. Generated tables, figures, and fitted models live in `results/tables/`, `results/figures/`, and `results/models/`. The report source, `analysis/restaurant-net-margin-prediction.qmd`, reads and displays the saved outputs. The published report is `docs/index.html`, with `docs/.nojekyll` ensuring it is served without Jekyll processing.
+## Repository Structure
 
-`Dockerfile` defines the container, and `docker-compose.yml` selects its image and mounts. `DESCRIPTION` declares exact versions of the project's direct R dependencies and rendering tools; `renv.lock` also pins their transitive dependencies. `.Rprofile` and `renv/` activate the R environment. `.github/workflows/publish-dockerhub.yml` builds and publishes the container image.
+The project is organized as follows:
 
+```text
+.
+├── .github/
+│   └── workflows/         # GitHub Actions workflows
+├── R/                     # Reusable R functions
+├── scripts/               # Data processing and analysis scripts
+│   ├── 01_download_data.R
+│   ├── 02_clean_split_data.R
+│   ├── 03_exploratory_analysis.R
+│   └── 04_fit_evaluate_models.R
+├── tests/
+│   └── testthat/          # Automated unit tests
+├── analysis/
+│   └── restaurant-net-margin-prediction.qmd
+├── data/
+│   ├── raw/               # Original dataset
+│   └── processed/         # Training and test datasets
+├── results/
+│   ├── figures/           # Generated PNG visualizations
+│   ├── tables/            # Generated CSV results
+│   └── models/            # Saved regression models
+├── docs/
+│   └── index.html         # Published GitHub Pages report
+├── renv/                  # R environment configuration
+├── .Rprofile              # Activates renv
+├── .gitignore             # Git exclusions
+├── DESCRIPTION            # R package dependencies
+├── renv.lock              # Exact R dependency versions
+├── Dockerfile             # Docker image specification
+├── docker-compose.yml     # Container execution configuration
+├── Makefile               # Runs the analysis pipeline
+├── README.md              # Project overview and reproduction instructions
+├── CONTRIBUTING.md        # Contributor guidelines
+├── CODE_OF_CONDUCT.md     # Community guidelines
+└── LICENSE.md             # Code license
+```
 
 ## Running Tests
 
@@ -220,14 +279,13 @@ If rendering reports missing pipeline outputs, run steps 3 through 6 successfull
 
 To change the analysis, dependencies, or published report, follow [CONTRIBUTING.md](CONTRIBUTING.md). It describes development in Positron over SSH, package updates, review, and report publication.
 
-## AI use statement
-
-ChatGPT assisted with debugging, documentation structure and wording, and preparation of the dependency declaration. Contributors are responsible for checking the resulting work and disclosing additional AI assistance in pull requests.
-
 ## Data source and attribution
 
 Muthathohirin, L. *Global Food Delivery Restaurant Market 2026*. [Kaggle dataset](https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026/data).
 
-## License
+## Licenses
 
-This project is licensed under the MIT License. See [LICENSE.md](LICENSE.md).
+- Code: MIT License (see [LICENSE.md](LICENSE.md)).
+- Report text and original figures: CC BY 4.0
+  (see [REPORT_LICENSE.md](REPORT_LICENSE.md)).
+- Dataset: Subject to the original Kaggle dataset terms.
