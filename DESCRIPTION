@@ -10,6 +10,8 @@ Description: Reproducible analysis of restaurant net margin using food delivery
     order data, with exploratory analysis and regression model comparison.
 License: MIT + file LICENSE.md
 Encoding: UTF-8
+Suggests:
+    testthat (== 3.3.2)
 Imports:
     docopt (== 0.7.2),
     glmnet (== 5.2),

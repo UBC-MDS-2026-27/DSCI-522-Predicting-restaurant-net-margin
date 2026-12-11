@@ -34,7 +34,7 @@ $(EDA_OUTPUTS) &: data/processed/orders_train.csv scripts/03_exploratory_analysi
 	Rscript scripts/03_exploratory_analysis.R --input=data/processed/orders_train.csv --output_dir=results
 
 # Fit, compare, and evaluate models using the saved train/test split.
-$(MODEL_OUTPUTS) &: $(SPLIT_DATA) scripts/04_fit_evaluate_models.R
+$(MODEL_OUTPUTS) &: $(SPLIT_DATA) scripts/04_fit_evaluate_models.R R/score_model.R
 	Rscript scripts/04_fit_evaluate_models.R --train=data/processed/orders_train.csv --test=data/processed/orders_test.csv --output_dir=results --seed=522
 
 # The report reads both split files and every generated figure and table.

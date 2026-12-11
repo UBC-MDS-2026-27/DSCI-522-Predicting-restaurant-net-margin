@@ -186,6 +186,20 @@ If you started a background container with `docker compose up -d`, stop and remo
 docker compose down
 ```
 
+## Run the function tests
+
+From the repository root, run the tests in the project container:
+
+```bash
+docker compose run --rm analysis-env Rscript -e 'testthat::test_dir("tests/testthat")'
+```
+
+The scoring function in `R/score_model.R` calculates RMSE, MAE, and R-squared
+from observed and predicted margins. Its tests cover perfect and imperfect
+predictions, constant observations, and invalid inputs. Constant observations
+have an undefined R-squared, returned as `NA`. The testthat version is declared
+in `DESCRIPTION` and already pinned in `renv.lock`.
+
 ## Dataset and reproducibility
 
 The project uses the [Global Food Delivery Restaurant Market 2026 dataset](https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026/data). If `data/raw/global_food_delivery_enriched_market_2026.csv` is missing, the download script in step 3 creates the required directories and downloads the public Kaggle ZIP.
