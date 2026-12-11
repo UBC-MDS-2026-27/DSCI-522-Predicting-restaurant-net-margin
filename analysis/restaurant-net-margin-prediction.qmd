@@ -1,6 +1,7 @@
 ---
 title: "Predicting restaurant net margin from food delivery orders"
 author: "Jerry Jin, Afrah Zilani, Jerry Zeng"
+bibliography: references.bib
 format:
   html:
     embed-resources: true
@@ -43,7 +44,13 @@ if (length(missing_outputs) > 0) {
 ```
 # 1. Summary
 
-This project investigates how accurately restaurant net margins can be predicted using information available when a food order is placed. Using the Global Food Delivery and Restaurant Market 2026 dataset, which contains 8,000 orders across multiple cities, we examine the relationship between order characteristics, including order value, discounts, delivery distance, restaurant price tier, and order channel, and estimated restaurant net margin. We use regression modelling, comparing a mean baseline, multiple linear regression, and ridge regression, with root mean squared error (RMSE) as the primary evaluation metric. The dataset contains substantial variation in estimated margins, including some loss-making orders, suggesting that profitability prediction may provide useful business insights. Predictive performance is assessed using the held-out test data after cross-validation-based model selection. The main limitations are that the dataset contains estimated rather than observed financial margins, may reflect synthetic or rule-based relationships, and does not include detailed restaurant operating costs.
+This project investigates whether an order's estimated restaurant net margin can be predicted using information available when a food order is placed. Accurate predictions may help restaurants assess profitability and make more informed pricing and promotional decisions.
+
+Using 8,000 orders from the Global Food Delivery and Restaurant Market 2026 dataset, we compared a mean-prediction baseline, multiple linear regression, and ridge regression. Model selection used five-fold cross-validation on the training data, followed by evaluation on a held-out test set.
+
+The best-performing regression model achieved a test RMSE of approximately 1.07 USD, compared with approximately 10.79 USD for the baseline, and an R² of approximately 0.99. These results suggest that order characteristics can predict the dataset's estimated margins substantially more accurately than simply predicting the training-set mean.
+
+However, the target represents estimated rather than independently verified restaurant profitability. The results may also reflect how the dataset's margins were constructed, limiting their generalizability to real restaurant operations.
 
 # 2. Introduction
 
@@ -51,7 +58,7 @@ How accurately can we predict an order's estimated restaurant net margin in US d
 
 ### **2.1 Background**
 
-The growth of online food delivery platforms has changed how restaurants receive orders and interact with customers. Restaurants can now receive orders through delivery applications, takeaway services, and dinein point of sale systems. Although these channels create additional revenue opportunities, they also introduce different costs and financial considerations.
+The growth of online food delivery platforms has changed how restaurants receive orders and interact with customers. Restaurants can now receive orders through delivery applications, takeaway services, and dine-in point-of-sale (POS) systems. Although these channels create additional revenue opportunities, they also introduce different costs and financial considerations.
 
 Restaurant profitability depends on several factors, including order value, promotional discounts, delivery-related expenses, restaurant pricing strategies, and operational conditions. For example, a restaurant may receive a large number of orders but generate relatively low margins if it offers substantial discounts or incurs high fulfilment costs. Similarly, restaurants operating in different cities or cuisine categories may experience different revenue and cost structures.
 
@@ -61,7 +68,7 @@ Data analysis and predictive modelling can help businesses understand these rela
 
 Understanding restaurant profitability is important for both restaurant owners and food delivery platforms. Restaurants need to determine whether their pricing strategies, promotional campaigns, and order channels contribute positively to their financial performance.
 
-Predicting order level margins could help businesses identify orders that are likely to generate lower returns. This information could support decisions about discount allocation, pricing adjustments, and the selection of appropriate promotional strategies.
+Predicting order-level margins could help businesses identify orders that are likely to generate lower returns. This information could support decisions about discount allocation, pricing adjustments, and the selection of appropriate promotional strategies.
 
 Furthermore, identifying relationships between order characteristics and estimated profitability can provide insights into differences between cities, restaurant categories, and ordering channels. Rather than relying exclusively on historical averages, predictive modelling provides an opportunity to estimate financial outcomes using multiple order characteristics simultaneously.
 
@@ -77,7 +84,7 @@ The analysis also investigates whether order value, discounts, delivery distance
 
 ### **2.4 Dataset Description**
 
-The analysis uses the [***Global Food Delivery and Restaurant Market 2026***](https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026/data) dataset, published by Luthfi Muthathohirin on Kaggle. The dataset is publicly available through Kaggle and contains 8,000 food delivery orders represented by 26 variables. Each row represents an individual restaurant order, rather than a restaurant or customer. The dataset includes information about geographical markets, cuisine categories, ordering channels, order values, discounts, delivery conditions, customer ratings, and estimated restaurant profitability.
+The analysis uses the [***Global Food Delivery and Restaurant Market 2026***](https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026/data) dataset, published by Luthfi Muthathohirin on Kaggle.[@muthathohirin2026] The dataset is publicly available through Kaggle and contains 8,000 food delivery orders represented by 26 variables. Each row represents an individual restaurant order, rather than a restaurant or customer. The dataset includes information about geographical markets, cuisine categories, ordering channels, order values, discounts, delivery conditions, customer ratings, and estimated restaurant profitability.
 
 The dataset includes both numerical and categorical variables. Numerical variables include order value, discount amount, delivery distance, preparation time, delivery fee, and estimated restaurant net margin. Categorical variables include metropolitan city, cuisine category, order channel, restaurant price tier, and weather condition.
 
@@ -121,15 +128,15 @@ The objective is to estimate this value using the selected order characteristics
 
 ### **3.1 Data Source and Download**
 
-The dataset was obtained from Kaggle using the Kaggle dataset download endpoint. The downloaded file was stored in the `data/raw/` directory to preserve the original dataset. The analysis was conducted using R, with the `tidyverse` package for data manipulation and visualization and the `glmnet` package for ridge regression.
+The analysis was conducted using R [@rcore2026], with the `tidyverse` package for data manipulation and visualization [@wickham2019] and the `glmnet` package for ridge regression [@friedman2010].
 
-The data-preparation script imports the original dataset with `read_csv()` and saves the processed training and test data in `data/processed/`. Separate R scripts write the exploratory and modeling outputs under `results/`, which this report displays.
+The data-preparation script imports the original dataset with `read_csv()` and saves the processed training and test data in `data/processed/`. Separate R scripts write the exploratory and modelling outputs under `results/`, which this report displays.
 
-**Reproducible pipeline:** The raw dataset is downloaded by `scripts/01_download_data.R` and prepared by `scripts/02_clean_split_data.R`. The exploratory analysis and regression modeling are performed by `scripts/03_exploratory_analysis.R` and `scripts/04_fit_evaluate_models.R`, respectively. These scripts save all figures as PNG files and tables as CSV files in `results/`. This report reads those saved outputs; it does not re-run the analyses when rendered. Run the scripts in numerical order from the repository root before rendering this Quarto document.
+**Reproducible pipeline:** The raw dataset is downloaded by `scripts/01_download_data.R` and prepared by `scripts/02_clean_split_data.R`. The exploratory analysis and regression modelling are performed by `scripts/03_exploratory_analysis.R` and `scripts/04_fit_evaluate_models.R`, respectively. These scripts save all figures as PNG files and tables as CSV files in `results/`. This report reads those saved outputs; it does not re-run the analyses when rendered. Run the scripts in numerical order from the repository root before rendering this Quarto document.
 
 ### **3.2 Data Cleaning and Preprocessing**
 
-The dataset was inspected to understand its structure, variable types, and completeness. The data-preparation script validates the required columns and checks for missing observations in the selected variables; the EDA script saves the training-data variable types and missing-value counts to a CSV table.
+The data-preparation script used the pointblank package for column-schema, missing-value, and data-quality checks [@pointblank]. The dataset was inspected to understand its structure, variable types, and completeness. The data-preparation script validates the required columns and checks for missing observations in the selected variables; the EDA script saves the training-data variable types and missing-value counts to a CSV table.
 
 The analysis retained the selected explanatory variables and the estimated restaurant net margin response variable. Identifiers and variables that could introduce information leakage, such as customer satisfaction outcomes and post-order delivery measurements, were excluded.
 
@@ -156,9 +163,29 @@ The training dataset was used for exploratory analysis, model development, and c
 The split script saves the selected 11 predictors and target in `data/processed/orders_train.csv` (6,400 rows) and `data/processed/orders_test.csv` (1,600 rows). The EDA and model-training scripts read these files without recreating the split.
 
 
+### **3.5 Model Evaluation**
 
+We evaluated three regression approaches: a mean-prediction
+baseline, multiple linear regression, and ridge regression.
 
-# 4. Results & Discussion
+Root mean squared error (RMSE) was selected as the primary evaluation metric. Because RMSE gives greater weight to larger prediction errors, it is useful for evaluating regression models when large errors are particularly undesirable [@james2021].
+
+Mean absolute error (MAE) measures the average absolute prediction
+error in US dollars and provides an easily interpretable measure
+of typical error.
+
+R-squared (R²) indicates how well the model explains variation in
+estimated restaurant net margin relative to predicting the mean.
+Higher R² indicates better predictive performance.
+
+We used five-fold cross-validation on the training data to compare
+models and select the ridge regularization parameter. The held-out
+test set was used only for final evaluation, ensuring that model
+selection did not depend on test-set performance.
+
+We will be using testthat to unit test a single function, summarise_margin(), which computes summary statistics on the estimated_restaurant_net_margin_usd column of an orders data frame. This will be used to test the correctness of the output and validate the inputs.[@testthat]
+
+# 4. Results
 
 ## Training data exploration
 
@@ -170,35 +197,37 @@ Descriptive statistics, including the mean, median, minimum, maximum, and standa
 
 Categorical variables were summarized to understand the distribution of orders across cities, cuisines, ordering channels, restaurant price tiers, and weather conditions.
 
+We will be using knitr package to display the tables and figures for convenience.[@knitr]
+
 ```{r}
-#| label: display-variable-summary
+#| label: tbl-variable-summary
 #| echo: false
+#| tbl-cap: "Training-data types and missing values."
 knitr::kable(
   readr::read_csv("../results/tables/variable_summary.csv", show_col_types = FALSE),
   digits = 3
 )
 ```
-Table 1. Training-data types and missing values.
 
 ```{r}
-#| label: display-category-counts
+#| label: tbl-category-counts
 #| echo: false
+#| tbl-cap: "Category counts in the training data."
 knitr::kable(
   readr::read_csv("../results/tables/category_counts.csv", show_col_types = FALSE),
   digits = 3
 )
 ```
-Table 2. Category counts in the training data.
 
 ```{r}
-#| label: display-margin-summary
+#| label: tbl-margin-summary
 #| echo: false
+#| tbl-cap: "Estimated net margin in the training data."
 knitr::kable(
   readr::read_csv("../results/tables/margin_summary.csv", show_col_types = FALSE),
   digits = 3
 )
 ```
-Table 3. Estimated net margin in the training data.
 
 ### **Data Visualization**
 
@@ -241,15 +270,25 @@ A mean baseline model was used as a reference point. It predicts the average res
 This model provides a simple benchmark against which more complex regression models can be compared.
 
 ```{r}
-#| label: display-cv-baseline
+#| label: tbl-cv-baseline
 #| echo: false
+#| tbl-cap: "Five-fold cross-validation performance of the dummy model."
+
+cv_baseline <- readr::read_csv(
+  "../results/tables/cv_baseline.csv",
+  show_col_types = FALSE
+)
+
 knitr::kable(
-  readr::read_csv("../results/tables/cv_baseline.csv", show_col_types = FALSE),
+  cv_baseline,
+  col.names = c(
+    "Model",
+    "Mean RMSE (USD)",
+    "SD of RMSE (USD)"
+  ),
   digits = 3
 )
 ```
-Table 4. Five-fold cross-validation performance of the dummy model.
-
 ## Linear regression :
 
 Multiple linear regression was used to estimate the relationship between estimated restaurant net margin and multiple explanatory variables simultaneously.
@@ -257,40 +296,74 @@ Multiple linear regression was used to estimate the relationship between estimat
 The model includes both numerical and categorical predictors. It was selected because it provides an interpretable approach for understanding how different order characteristics are associated with the predicted response variable.
 
 ```{r}
-#| label: display-cv-linear
+#| label: tbl-cv-linear
 #| echo: false
+#| tbl-cap: "Five-fold cross-validation performance of the linear model."
+
+cv_linear <- readr::read_csv(
+  "../results/tables/cv_linear.csv",
+  show_col_types = FALSE
+)
+
 knitr::kable(
-  readr::read_csv("../results/tables/cv_linear.csv", show_col_types = FALSE),
+  cv_linear,
+  col.names = c(
+    "Model",
+    "Mean RMSE (USD)",
+    "SD of RMSE (USD)"
+  ),
   digits = 3
 )
 ```
-Table 5. Model performance using the same five cross-validation folds.
 
 ## Ridge regression :
 
 Ridge regression was included as a regularized alternative to ordinary linear regression. It applies an L2 penalty to the regression coefficients, shrinking their magnitude to reduce model complexity and potentially improve generalization.
 
-The `glmnet` package was used to fit the ridge regression models. Different values of the regularization parameter, lambda, were evaluated using five-fold cross-validation on the training dataset. The lambda value producing the lowest average validation RMSE was selected.
+The `glmnet` package was used to fit the ridge regression models. Different values of the regularization parameter, lambda, were evaluated using five-fold cross-validation on the training dataset. The lambda value producing the lowest average validation RMSE was selected.[@friedman2010]
 
-Regularization is particularly useful when predictors are correlated or when a model contains several explanatory variables
+Regularization is particularly useful when predictors are correlated or when a model contains several explanatory variables.
 
 ```{r}
-#| label: display-ridge-grid
+#| label: tbl-ridge-grid
 #| echo: false
+#| tbl-cap: "Five-fold cross-validation performance of the ridge model."
+
+ridge_grid <- readr::read_csv(
+  "../results/tables/ridge_grid.csv",
+  show_col_types = FALSE
+)
+
 knitr::kable(
-  readr::read_csv("../results/tables/ridge_grid.csv", show_col_types = FALSE),
+  ridge_grid,
+  col.names = c(
+    "Lambda",
+    "Mean RMSE (USD)",
+    "SD of RMSE (USD)"
+  ),
   digits = 6
 )
 ```
-Table 6. Ridge penalties compared using five-fold cross-validation.
 
 ## Model comparison
 
 ```{r}
-#| label: display-model-comparison
+#| label: tbl-model-comparison
 #| echo: false
+#| tbl-cap: "Five-fold cross-validation comparison of the three regression models."
+
+model_comparison <- readr::read_csv(
+  "../results/tables/model_comparison.csv",
+  show_col_types = FALSE
+)
+
 knitr::kable(
-  readr::read_csv("../results/tables/model_comparison.csv", show_col_types = FALSE),
+  model_comparison,
+  col.names = c(
+    "Model",
+    "Mean RMSE (USD)",
+    "SD of RMSE (USD)"
+  ),
   digits = 3
 )
 ```
@@ -298,38 +371,40 @@ knitr::kable(
 **Ridge penalty selected by training-data cross-validation:**
 
 ```{r}
-#| label: display-best-lambda
+#| label: tbl-best-lambda
 #| echo: false
+#| tbl-cap: "Ridge regression penalty selected by training-data cross-validation."
 knitr::kable(
   readr::read_csv("../results/tables/best_lambda.csv", show_col_types = FALSE),
   digits = 7
 )
 ```
-Table 7. Comparison of the three models on the same training-data folds.
 
-## Final test evaluation:
+## Final Test Evaluation
 
-Root mean squared error (RMSE) was selected as the primary evaluation metric. RMSE measures the average magnitude of prediction errors while assigning greater importance to larger errors because the differences are squared before averaging.
-
-The metric is expressed in the same units as the response variable, making it interpretable in US dollars. A lower RMSE indicates better predictive performance.
-
-Mean absolute error (MAE) was also used in the final test evaluation. MAE measures the average absolute difference between predicted and actual estimated margins and is less sensitive to unusually large prediction errors.
-
-The coefficient of determination (R-squared) was used to examine the proportion of variation in the response variable explained by the model.
-
-Model selection was performed using five-fold cross-validation within the training dataset. The final test data set was used only after model selection to obtain an independent estimate of predictive performance. This separation is important because allowing test information to influence modelling decisions can result in overly optimistic performance estimates
+After comparing models and selecting the ridge regularization parameter using five-fold cross-validation on the training data, we evaluated the three models on the held-out test set. Table @tbl-test-scores reports their RMSE, MAE, and R² values. Because the test observations were not used for model selection, these results provide a separate assessment of predictive performance.
 
 ```{r}
-#| label: display-test-scores
+#| label: tbl-test-scores
 #| echo: false
+#| tbl-cap: "Final model performance on held-out test orders."
+
+test_scores <- readr::read_csv(
+  "../results/tables/test_scores.csv",
+  show_col_types = FALSE
+)
+
 knitr::kable(
-  readr::read_csv("../results/tables/test_scores.csv", show_col_types = FALSE),
+  test_scores,
+  col.names = c(
+    "Model",
+    "RMSE (USD)",
+    "MAE (USD)",
+    "R²"
+  ),
   digits = 3
 )
 ```
-Table 8. Final performance on the held-out test orders.
-
-This is your **Actual vs. Predicted Net Margin** plot below. Overall, it suggests that both regression models are predicting the target much more accurately than the dummy baseline.
 
 ```{r}
 #| label: fig-actual-vs-predicted
@@ -337,6 +412,8 @@ This is your **Actual vs. Predicted Net Margin** plot below. Overall, it suggest
 #| echo: false
 knitr::include_graphics("../results/figures/actual_vs_predicted.png")
 ```
+@fig-actual-vs-predicted compares the predicted and observed estimated net margins for the three models on the held-out test set. The dashed diagonal represents perfect prediction. Linear and ridge regression predictions lie close to this line, while the baseline predicts a constant value. Overall, it suggests that both regression models are predicting the target much more accurately than the dummy baseline.
+
 - **Dashed diagonal line:** Perfect predictions. A point on this line means predicted margin equals actual margin.
 
 - **Blue circles: Linear regression:** Most points lie close to the diagonal, indicating strong predictive performance.
@@ -353,7 +430,7 @@ This project investigated whether estimated restaurant net margins could be pred
 
 The exploratory analysis examined the distribution of estimated margins and their relationships with selected explanatory variables. Three regression approaches were considered: a mean baseline, multiple linear regression, and ridge regression.
 
-The saved held-out test results compare the predictive performance of all three approaches. This comparison helps determine whether including order characteristics improves prediction accuracy compared with simply predicting the average margin.
+On the held-out test set, the best-performing regression model achieved an RMSE of approximately USD 1.07, compared with USD 10.79 for the mean baseline. Its R² of approximately 0.99 indicates that the model explained nearly all observed variation in the dataset-estimated net margin. Both regression approaches substantially outperformed the baseline, suggesting that the selected order characteristics contain strong predictive information.
 
 ### **5.2 Business Implications**
 
@@ -371,7 +448,7 @@ The initial expectation was that order value and discount amount would be import
 
 It was also expected that ordering channels, delivery distance, and restaurant price tiers might contribute to differences in profitability.
 
-The exploratory visualizations and regression coefficients will help determine whether these expectations are supported by the data set. The final interpretation is based on the actual model results rather than assumptions about the direction or strength of these relationships.
+The exploratory analysis showed a strong positive correlation between order value and estimated restaurant net margin (r ≈ 0.983), supporting our initial expectation that higher-value orders would be associated with higher estimated margins. Discount amount also showed a positive correlation (r ≈ 0.481), contrary to our expectation of a negative relationship. However, larger orders may also receive larger discounts, so these correlations alone cannot establish the independent effect of discounts on profitability.
 
 ### **5.4 Assumptions and Limitations**
 
@@ -379,7 +456,7 @@ Several limitations should be considered when interpreting the findings.
 
 **First**, the response variable represents estimated restaurant net margin rather than verified financial profit. The dataset does not provide detailed accounting information about ingredient costs, labour expenses, rent, taxes, and other restaurant operating costs. Therefore, the predictions cannot be interpreted as actual restaurant profit.
 
-**Second**, the analysis assumes that the selected explanatory variables are available when an order is placed. This assumption is important because using information generated after order completion could introduce data leakage and produce unrealistically optimistic results.
+**Second**, the analysis assumes that the selected explanatory variables are available when an order is placed. This assumption is important because using information generated after order completion could introduce data leakage and produce unrealistically optimistic results.[@rosenblatt2024]
 
 **Third**, the dataset includes orders from different cities and restaurant categories, but it does not provide detailed information about individual restaurant characteristics or their financial operations. Consequently, the model may not capture all factors influencing profitability.
 
@@ -387,22 +464,19 @@ Several limitations should be considered when interpreting the findings.
 
 **Finally**, the dataset's documentation does not establish whether the estimated margins represent independently observed financial outcomes or values generated through predefined assumptions. This limits the extent to which the findings can be generalized to real-world restaurant operations.
 
-### **5.6 Future Research Directions**
+### **5.5 Future Research Directions**
 
-Future research could improve the analysis by incorporating more detailed restaurant-level financial information, including ingredient costs, labor expenses, packaging costs, platform commissions, and other operating expenses.
+Future research could improve the analysis by incorporating more detailed restaurant-level financial information, including ingredient costs, labour expenses, packaging costs, platform commissions, and other operating expenses.
 
 Additional modelling approaches, such as decision tree regression, random forest regression, and gradient boosting, could also be evaluated to determine whether nonlinear models improve prediction accuracy.
 
 Another possible direction would be to investigate profitability differences across individual cities, cuisine categories, and restaurant price tiers.
 
-Finally, future studies could use real restaurant transaction and accounting data to validate whether the relationships identified in this data set are also observed in actual business operations.
+Finally, future studies could use real restaurant transaction and accounting data to validate whether the relationships identified in this dataset are also observed in actual business operations.
+
 
 # References
 
-1.  Muthathohirin, L. (2026). *Global Food Delivery & Restaurant Market 2026* \[Data set\]. Kaggle.
+::: {#refs}
+:::
 
-    <https://www.kaggle.com/datasets/luthfimuthathohirin/global-food-delivery-restaurant-market-2026>
-
-2.  James, G., Witten, D., Hastie, T., & Tibshirani, R. (2021). *An introduction to statistical learning: With applications in R* (2nd ed.). Springer. <https://link.springer.com/chapter/10.1007/978-1-0716-1418-1_3>
-
-3.  Rosenblatt, M., Tejavibulya, L., Jiang, R., Noble, S., et al. (2024). Data leakage inflates prediction performance in connectome-based machine learning models. *Nature Communications, 15*, 1829. <https://www.nature.com/articles/s41467-024-46150-w>
