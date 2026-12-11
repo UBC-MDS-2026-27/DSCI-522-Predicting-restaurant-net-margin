@@ -211,7 +211,7 @@ All three reviews available when this inventory was prepared are included below.
 - **Status:** In progress — source edit complete; render and evidence link pending
 - **Change made:** Added an explanation in Methods, Section 3.5, that RMSE weights the same dollar error equally across differently sized orders. Included a USD 5 error example for USD 25 and USD 100 orders and explained why dollar-based RMSE is retained.
 - **Contributor(s):** Jerry Jin (@MasterJJJJ)
-- **Evidence:** TODO — add the PR or commit URL.
+- **Evidence:** [Commit b80b431 — ChangeLog added, Owen’s feedback on RMSE addressed](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b80b431dacf4205ad1d43afea51eb55eacde7fd9).
 - **Verification:** Checked the source paragraph against the reviewer’s concern. HTML rendering is pending; inspect Section 3.5 after running `make all`.
 
 ### PEER-02: Clarify the benefit to delivery platforms
