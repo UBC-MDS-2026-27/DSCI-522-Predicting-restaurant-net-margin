@@ -25,7 +25,7 @@ Each teammate should link at least one completed peer-feedback item below.
 | --- | --- | --- |
 | Jerry Jin (@MasterJJJJ) | PEER-01 | TODO — add PR/commit after committing |
 | Junwen/Jerry Zeng (@JerryZeng1220) | TODO | TODO |
-| Afrah Zilani (@afrah15) | TODO | TODO |
+| Afrah Zilani (@afrah15) | PEER 02 | TODO |
 
 ## TA feedback — Milestone 1
 
@@ -258,12 +258,11 @@ All three reviews available when this inventory was prepared are included below.
 
 - **Feedback source:** Peer review by @caryling11: [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/14#issuecomment-7582225222).
 - **Feedback:** The analysis service mounts an SSH public key and Git configuration even for reproduction. Separate development setup from analysis execution, or otherwise remove unnecessary setup requirements.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
+- **Status:** Done
+- **Change made:** Removed the host-specific `~/.ssh/id_ed25519.pub` and `~/.gitconfig` volume mounts from `docker-compose.yml` so only the repository directory (` .:/workspace`) is mounted, allowing anyone to reproduce the analysis without local SSH keys or Git credentials.
+- **Contributor(s):** @afrah15
 - **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
-
+- **Verification:** Ran `docker compose run --rm analysis-env make clean` followed by `docker compose run --rm analysis-env make all` without mounting SSH or Git credentials; the full pipeline executed cleanly and regenerated all outputs and `docs/index.html`.
 ### PEER-07: Use meaningful numerical validation ranges
 
 - **Feedback source:** Peer review by @caryling11: [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/14#issuecomment-7582225222).

@@ -77,13 +77,35 @@ orders |>
   pointblank::specially(fn = function(x) !any(rowSums(is.na(x)) == ncol(x))) |>
   # Checklist 6: No duplicate rows
   pointblank::rows_distinct() |>
-  # Checklist 7: Value ranges / no out-of-range outliers for numeric predictors
+  # Checklist 7: Domain-specific value ranges for each numeric predictor
+  # Order subtotal in USD (realistic food delivery order range)
   pointblank::col_vals_between(
-    columns = c(
-      order_value_usd, discount_applied_usd, delivery_distance_km,
-      estimated_prep_time_min, delivery_fee_usd
-    ),
-    left = 0, right = 10000
+    columns = order_value_usd,
+    left = 0, right = 1000
+  ) |>
+  # Promotional discount in USD (cannot exceed maximum order value)
+  pointblank::col_vals_between(
+    columns = discount_applied_usd,
+    left = 0, right = 1000
+  ) |>
+  # Discount cannot exceed the order value itself
+  pointblank::col_vals_expr(
+    expr = ~ discount_applied_usd <= order_value_usd
+  ) |>
+  # Local food delivery distance in kilometers
+  pointblank::col_vals_between(
+    columns = delivery_distance_km,
+    left = 0, right = 100
+  ) |>
+  # Kitchen preparation time in minutes (up to 3 hours for large/catering orders)
+  pointblank::col_vals_between(
+    columns = estimated_prep_time_min,
+    left = 0, right = 180
+  ) |>
+  # Customer delivery fee in USD
+  pointblank::col_vals_between(
+    columns = delivery_fee_usd,
+    left = 0, right = 100
   ) |>
   # Checklist 8: Explicit allowed category levels & >1 observed category per column
   pointblank::col_vals_in_set(columns = is_peak_hour, set = c(TRUE, FALSE)) |>
@@ -157,9 +179,24 @@ orders_train |>
     fn = function(df) {
       num_predictors <- df |>
         dplyr::select(where(is.numeric), -estimated_restaurant_net_margin_usd)
-      target_cors <- stats::cor(num_predictors, df$estimated_restaurant_net_margin_usd, use = "complete.obs")
-      max(abs(target_cors)) < 0.95
+      target_cors <- stats::cor(
+        num_predictors,
+        df$estimated_restaurant_net_margin_usd,
+        use = "complete.obs"
+      )[, 1]
+      high_cor <- target_cors[abs(target_cors) >= 0.95]
+      if (length(high_cor) > 0) {
+        details <- paste0(names(high_cor), " (r = ", round(high_cor, 4), ")", collapse = ", ")
+        warning(
+          "Checklist 10 (Feature-target correlation >= 0.95) in `scripts/02_clean_split_data.R`: ",
+          "High correlation with `estimated_restaurant_net_margin_usd` detected for: ", details,
+          call. = FALSE
+        )
+        return(FALSE)
+      }
+      TRUE
     },
+    brief = "Feature-target correlation must be < 0.95",
     actions = pointblank::warn_on_fail()
   ) |>
   # Checklist 11: Feature-feature correlations (check multicollinearity < 0.95)
@@ -168,9 +205,23 @@ orders_train |>
       num_predictors <- df |>
         dplyr::select(where(is.numeric), -estimated_restaurant_net_margin_usd)
       cor_mat <- stats::cor(num_predictors, use = "complete.obs")
-      diag(cor_mat) <- 0
-      max(abs(cor_mat)) < 0.95
+      high_idx <- which(abs(cor_mat) >= 0.95 & upper.tri(cor_mat), arr.ind = TRUE)
+      if (nrow(high_idx) > 0) {
+        pairs <- apply(high_idx, 1, function(idx) {
+          v1 <- rownames(cor_mat)[idx[1]]
+          v2 <- colnames(cor_mat)[idx[2]]
+          paste0(v1, " & ", v2, " (r = ", round(cor_mat[idx[1], idx[2]], 4), ")")
+        })
+        warning(
+          "Checklist 11 (Feature-feature correlation >= 0.95) in `scripts/02_clean_split_data.R`: ",
+          "High multicollinearity detected between: ", paste(pairs, collapse = ", "),
+          call. = FALSE
+        )
+        return(FALSE)
+      }
+      TRUE
     },
+    brief = "Feature-feature correlation must be < 0.95",
     actions = pointblank::warn_on_fail()
   )
 
