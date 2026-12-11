@@ -24,9 +24,6 @@ args <- docopt::docopt(doc)
 suppressPackageStartupMessages(library(tidyverse))
 suppressPackageStartupMessages(library(pointblank))
 
-# Source the reusable splitting function (run from repository root).
-source("R/split_orders_train_test.R")
-
 seed <- suppressWarnings(as.integer(args$seed))
 if (is.na(seed)) stop("--seed must be an integer.")
 if (!file.exists(args$input)) stop("Input CSV not found: ", args$input)
@@ -141,13 +138,14 @@ orders |>
 
 if (nrow(orders) < 2) stop("At least two observations are required.")
 
-# Reproducible 80/20 train/test split using the Milestone 4 function.
-# Split the validated full data first, then select the same 12 columns as before.
-# This preserves the original sampling algorithm and output row order.
-split <- split_orders_train_test(orders, train_prop = 0.8, seed = seed)
-orders_train <- split$train |>
+# Reproducible 80/20 train/test split
+set.seed(seed)
+train_rows <- sample(seq_len(nrow(orders)), size = floor(0.8 * nrow(orders)))
+orders_train <- orders |>
+  dplyr::slice(train_rows) |>
   dplyr::select(dplyr::all_of(columns))
-orders_test <- split$test |>
+orders_test <- orders |>
+  dplyr::slice(-train_rows) |>
   dplyr::select(dplyr::all_of(columns))
 
 # Post-split correlation checks (TRAINING DATA ONLY - prevents data leakage)
