@@ -98,7 +98,7 @@ Evidence links point to commits, pull requests, or the relevant source lines.
 - **Status:** Needs verification
 - **Change made:** Separated the models into panels with shared scales, distinct markers, and a larger, opaque legend. Updated the caption and interpretation.
 - **Contributor(s):** Jerry Jin
-- **Evidence:** [Plot code](scripts/04_fit_evaluate_models.R#L159-L194), [Report source](analysis/restaurant-net-margin-prediction.qmd#L469-L476)
+- **Evidence:** [Plot code](scripts/04_fit_evaluate_models.R#L159-L194), [Report source](reports/restaurant-net-margin-prediction.qmd#L475-L483)
 - **Verification:** The plot definitions and narrative agree. Visual review of the rebuilt figure is pending.
 
 ### TA-10: Render readable tables
@@ -148,7 +148,7 @@ Evidence links point to commits, pull requests, or the relevant source lines.
 - **Status:** Complete
 - **Change made:** Corrected compound modifiers and imputation wording, standardized American spelling, and updated the description of unit tests.
 - **Contributor(s):** Junwen Zeng, Jerry Jin
-- **Evidence:** [ed7fb7a](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/ed7fb7a2c5f43a81bb43741151729ee943a5865f), [b590ad1](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b590ad1c51e1c9d21a1578fd7c5387cd34a56621), [Report source](analysis/restaurant-net-margin-prediction.qmd#L87-L210)
+- **Evidence:** [ed7fb7a](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/ed7fb7a2c5f43a81bb43741151729ee943a5865f), [b590ad1](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b590ad1c51e1c9d21a1578fd7c5387cd34a56621), [Report source](reports/restaurant-net-margin-prediction.qmd#L90-L213)
 - **Verification:** Checked the revised wording and spelling in the report source.
 
 ### TA-15: Document cloning and navigation
@@ -203,7 +203,7 @@ All three reviews available when this inventory was prepared are included below.
 - **Status:** Complete
 - **Change made:** Explained how a delivery platform could identify low-margin promotions and suggest a minimum order value.
 - **Contributor(s):** Jerry Jin
-- **Evidence:** [Report source](analysis/restaurant-net-margin-prediction.qmd#L97)
+- **Evidence:** [Report source](reports/restaurant-net-margin-prediction.qmd#L100)
 - **Verification:** Section 2.2 includes a concrete example and describes how a restaurant could check it.
 
 ### PEER-03: Interpret the findings in Discussion
@@ -284,7 +284,7 @@ All three reviews available when this inventory was prepared are included below.
 - **Status:** Complete
 - **Change made:** Discussed how predictors could reproduce a constructed target and why testing against independent accounts matters.
 - **Contributor(s):** Jerry Jin
-- **Evidence:** [Report source](analysis/restaurant-net-margin-prediction.qmd#L464)
+- **Evidence:** [Report source](reports/restaurant-net-margin-prediction.qmd#L470)
 - **Verification:** The explanation follows the test table. Both saved regression R² values round to 0.99.
 
 ### PEER-11: Interpret the small ridge penalty and similar scores
@@ -294,7 +294,7 @@ All three reviews available when this inventory was prepared are included below.
 - **Status:** Complete
 - **Change made:** Explained the limited shrinkage at the smallest tested penalty and quantified the difference in test RMSE.
 - **Contributor(s):** Jerry Jin
-- **Evidence:** [Report source](analysis/restaurant-net-margin-prediction.qmd#L436), [Report source](analysis/restaurant-net-margin-prediction.qmd#L466)
+- **Evidence:** [Report source](reports/restaurant-net-margin-prediction.qmd#L442), [Report source](reports/restaurant-net-margin-prediction.qmd#L472)
 - **Verification:** The saved grid starts at the selected λ of 0.00001. The absolute test RMSE difference rounds to USD 0.00006.
 
 
@@ -305,7 +305,7 @@ All three reviews available when this inventory was prepared are included below.
 - **Status:** Needs verification
 - **Change made:** Added the University of British Columbia affiliation for each author.
 - **Contributor(s):** Jerry Jin
-- **Evidence:** [Report source](analysis/restaurant-net-margin-prediction.qmd#L3-L8)
+- **Evidence:** [Report source](reports/restaurant-net-margin-prediction.qmd#L3-L8)
 - **Verification:** All three author entries have an affiliation. Check the title block after rendering.
 
 ### PC-02: Confirm other unchecked criteria are addressed
@@ -315,7 +315,7 @@ All three reviews available when this inventory was prepared are included below.
 - **Status:** Needs verification
 - **Change made:** Cross-checked the review checklist against the functions, tests, results, discussion, and bibliography. See PEER-03 through PEER-05 for individual contributions.
 - **Contributor(s):** Junwen Zeng, Afrah Zilani, Jerry Jin
-- **Evidence:** [Functions](R/), [Tests](tests/testthat/), [Report source](analysis/restaurant-net-margin-prediction.qmd#L480-L531), [Bibliography](analysis/references.bib)
+- **Evidence:** [Functions](R/), [Tests](tests/testthat/), [Report source](reports/restaurant-net-margin-prediction.qmd#L487-L538), [Bibliography](reports/references.bib)
 - **Verification:** Three function files and three corresponding test files are present. Container test results and the final HTML still need review.
 
 Issue #13 is excluded: the instructor explicitly replied that it was posted to

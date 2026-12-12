@@ -45,10 +45,15 @@ kaggle.json
 # Generated pipeline outputs (recreated with make all).
 /data/processed/
 /results/
-/analysis/*.html
-/analysis/*.pdf
-/analysis/*_files/
-/analysis/*.knit.md
+/reports/*.html
+/reports/*.pdf
+/reports/*_files/
+/reports/*.knit.md
 
 # Keep the original raw dataset, source .qmd/.bib files, and published docs/.
 # Also retain .Rprofile, renv.lock, and renv/activate.R.
+
+/.quarto/
+**/*.quarto_ipynb
+
+/reports/restaurant-net-margin-prediction.typ

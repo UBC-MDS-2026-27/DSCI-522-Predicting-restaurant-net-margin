@@ -141,37 +141,15 @@ docker compose pull
 
 This ensures everyone is using the latest project environment.
 
-## Rendering and Updating the Report
+## Updating the project website
 
-The main analysis source file is:
-
-`analysis/restaurant-net-margin-prediction.qmd`
-
-Make changes to the `.qmd` source file rather than manually editing the generated HTML.
-
-To render the report inside the container, run:
-
-```
-docker compose run --rm analysis-env quarto render analysis/restaurant-net-margin-prediction.qmd
-```
-
-The generated HTML report is saved at:
-
-`analysis/restaurant-net-margin-prediction.html`
-
-Keep `format: html: embed-resources: true` in the report's YAML header so the HTML includes its figures and styling. Inspect the rendered report, then copy it to the Pages directory from the repository root in the container terminal:
+Edit `reports/restaurant-net-margin-prediction.qmd` for the report, `README.md` for the homepage and `about.qmd` for team introductions. Use full GitHub URLs for repository files linked from the README so they also work on the website.
 
 ```bash
-mkdir -p docs
-cp analysis/restaurant-net-margin-prediction.html docs/index.html
-touch docs/.nojekyll
+docker compose run --rm analysis-env make all
 ```
 
-Commit and push the source changes and updated report files, including `docs/`, through a reviewed pull request. Do not ignore `docs/` or HTML files in `.gitignore`. Repeat the copy every time the report is re-rendered. GitHub Pages serves `main`'s `/docs` folder; after merging, check that the live report and figures match the submitted version.
-
-The published report is available at:
-
-[View the project report](https://ubc-mds-2026-27.github.io/DSCI522-group-15/)
+Check the navigation, figures and PDF link in the generated site. Include all of `docs/` in the reviewed pull request, including `docs/.nojekyll`. After the merge, check the [project website](https://ubc-mds-2026-27.github.io/DSCI-522-Predicting-restaurant-net-margin/) served from the `main` branch’s `/docs` folder.
 
 ## Pull Request Process
 

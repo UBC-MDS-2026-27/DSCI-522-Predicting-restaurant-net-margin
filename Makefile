@@ -15,10 +15,12 @@ MODEL_OUTPUTS := results/tables/cv_baseline.csv results/tables/cv_linear.csv \
 	results/tables/best_lambda.csv results/tables/test_scores.csv \
 	results/figures/actual_vs_predicted.png \
 	results/models/linear_regression.rds results/models/ridge_regression.rds
-REPORT := analysis/restaurant-net-margin-prediction.html
+REPORT := reports/restaurant-net-margin-prediction
+SITE_INPUTS := _quarto.yml .nojekyll index.qmd README.md about.qmd $(REPORT).qmd reports/references.bib
+SITE_OUTPUTS := docs/index.html docs/about.html docs/$(REPORT).html docs/$(REPORT).pdf docs/.nojekyll
 DATA_URL := https://www.kaggle.com/api/v1/datasets/download/luthfimuthathohirin/global-food-delivery-restaurant-market-2026
 
-# Build the analysis, render the report, and update the GitHub Pages copy.
+# Build the analysis, build the GitHub Pages site and both report formats.
 all: publish
 
 # Download again when the download script changes, rather than silently skipping.
@@ -37,23 +39,15 @@ $(EDA_OUTPUTS) &: data/processed/orders_train.csv scripts/03_exploratory_analysi
 $(MODEL_OUTPUTS) &: $(SPLIT_DATA) scripts/04_fit_evaluate_models.R R/score_model.R
 	Rscript scripts/04_fit_evaluate_models.R --train=data/processed/orders_train.csv --test=data/processed/orders_test.csv --output_dir=results --seed=522
 
-# The report reads both split files and every generated figure and table.
-$(REPORT): analysis/restaurant-net-margin-prediction.qmd analysis/references.bib $(RAW_DATA) $(SPLIT_DATA) $(EDA_OUTPUTS) $(MODEL_OUTPUTS)
-	quarto render analysis/restaurant-net-margin-prediction.qmd --to html
+# Render once for all pages, including when a single output is missing.
+publish: $(SITE_OUTPUTS)
 
-# The report embeds its resources, so the HTML is sufficient for GitHub Pages.
-publish: docs/index.html docs/.nojekyll
+$(SITE_OUTPUTS) &: $(SITE_INPUTS) $(RAW_DATA) $(SPLIT_DATA) $(EDA_OUTPUTS) $(MODEL_OUTPUTS)
+	quarto render
+	cp .nojekyll docs/.nojekyll
+	@for output in $(SITE_OUTPUTS); do test -f "$$output" || { echo "Missing $$output"; exit 1; }; done
 
-docs/index.html: $(REPORT)
-	mkdir -p docs
-	cp $(REPORT) $@
-
-# Recreate the Pages marker if missing without copying an unchanged report.
-docs/.nojekyll:
-	mkdir -p docs
-	touch $@
-
-# Remove only known pipeline outputs. Keep docs/ available for GitHub Pages.
+# The bonus website is generated in full, including the Pages marker.
 clean:
-	rm -f $(RAW_DATA) $(SPLIT_DATA) $(EDA_OUTPUTS) $(MODEL_OUTPUTS) $(REPORT)
-	rm -rf analysis/restaurant-net-margin-prediction_files
+	rm -f $(RAW_DATA) $(SPLIT_DATA) $(EDA_OUTPUTS) $(MODEL_OUTPUTS)
+	rm -rf docs .quarto reports/restaurant-net-margin-prediction_files

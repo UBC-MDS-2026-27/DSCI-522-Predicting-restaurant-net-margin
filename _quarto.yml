@@ -1,0 +1,33 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - reports/restaurant-net-margin-prediction.qmd
+    - about.qmd
+  resources:
+    - .nojekyll
+
+website:
+  title: "Restaurant Net Margin"
+  navbar:
+    background: "#123e43"
+    foreground: "#ffffff"
+    left:
+      - text: Home
+        href: index.qmd
+      - text: Report
+        href: reports/restaurant-net-margin-prediction.qmd
+      - text: About
+        href: about.qmd
+    right:
+      - icon: github
+        aria-label: GitHub repository
+        href: https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin
+
+format:
+  html:
+    theme: cosmo
+    linkcolor: "#00675c"
+    toc: true
+    toc-depth: 2
