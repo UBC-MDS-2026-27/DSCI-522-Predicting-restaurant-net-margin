@@ -225,20 +225,39 @@ Tables are displayed using knitr [@knitr]. @tbl-variable-summary describes the t
 #| label: tbl-variable-summary
 #| echo: false
 #| tbl-cap: "Training-data types and missing values."
-knitr::kable(
-  readr::read_csv("../results/tables/variable_summary.csv", show_col_types = FALSE),
-  digits = 3
+variable_labels <- c(
+  metro_city = "City",
+  cuisine_category = "Cuisine category",
+  order_channel = "Order channel",
+  order_value_usd = "Order value (USD)",
+  discount_applied_usd = "Discount applied (USD)",
+  delivery_distance_km = "Delivery distance (km)",
+  estimated_prep_time_min = "Estimated preparation time (min)",
+  delivery_fee_usd = "Delivery fee (USD)",
+  restaurant_price_tier = "Restaurant price tier",
+  is_peak_hour = "Peak hour",
+  weather_condition = "Weather condition",
+  estimated_restaurant_net_margin_usd = "Estimated restaurant net margin (USD)"
 )
+variable_summary <- readr::read_csv(
+  "../results/tables/variable_summary.csv", show_col_types = FALSE
+)
+variable_summary$Variable <- unname(variable_labels[variable_summary$Variable])
+knitr::kable(variable_summary, col.names = c("Variable", "Data type", "Missing values"))
 ```
 
 ```{r}
 #| label: tbl-category-counts
 #| echo: false
 #| tbl-cap: "Category counts in the training data."
-knitr::kable(
-  readr::read_csv("../results/tables/category_counts.csv", show_col_types = FALSE),
-  digits = 3
+category_counts <- readr::read_csv(
+  "../results/tables/category_counts.csv", show_col_types = FALSE
 )
+# Dollar prefixes can start math expressions in Quarto's Markdown tables.
+tiers <- category_counts$Variable == "restaurant_price_tier"
+category_counts$Category[tiers] <- sub("^[$]+ +", "", category_counts$Category[tiers])
+category_counts$Variable <- unname(variable_labels[category_counts$Variable])
+knitr::kable(category_counts)
 ```
 
 ```{r}
@@ -247,7 +266,11 @@ knitr::kable(
 #| tbl-cap: "Estimated net margin in the training data."
 knitr::kable(
   readr::read_csv("../results/tables/margin_summary.csv", show_col_types = FALSE),
-  digits = 3
+  col.names = c(
+    "Orders", "Minimum (USD)", "Median (USD)", "Mean (USD)", "SD (USD)",
+    "Maximum (USD)", "Negative orders", "Negative orders (%)"
+  ),
+  digits = 2
 )
 ```
 
@@ -404,6 +427,7 @@ knitr::kable(
 #| tbl-cap: "Ridge regression penalty selected by training-data cross-validation."
 knitr::kable(
   readr::read_csv("../results/tables/best_lambda.csv", show_col_types = FALSE),
+  col.names = "Selected ridge penalty (lambda)",
   digits = 7
 )
 ```
