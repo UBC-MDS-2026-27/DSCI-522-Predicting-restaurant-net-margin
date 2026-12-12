@@ -17,16 +17,6 @@ Suggested status values: **Needs verification**, **In progress**, **Complete**,
 or **Not addressed** (with a reason). Alternative fixes are acceptable; describe
 what was actually changed rather than copying the reviewer's suggestion.
 
-### Peer-review contribution coverage
-
-Each teammate should link at least one completed peer-feedback item below.
-
-| Contributor | Peer-feedback item ID(s) | Supporting PR or commit |
-| --- | --- | --- |
-| Jerry Jin (@MasterJJJJ) | PEER-01 | TODO — add PR/commit after committing |
-| Junwen/Jerry Zeng (@JerryZeng1220) | TODO | TODO |
-| Afrah Zilani (@afrah15) | PEER 02 | TODO |
-
 ## TA feedback — Milestone 1
 
 ### TA-01: Repair the report link
@@ -208,11 +198,11 @@ All three reviews available when this inventory was prepared are included below.
 
 - **Feedback source:** Peer review by @owenlin926: [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/14#issuecomment-7503529373).
 - **Feedback:** A dollar error has different practical importance on small versus large orders. Acknowledge this limitation; changing the primary metric is not required.
-- **Status:** In progress — source edit complete; render and evidence link pending
+- **Status:** Complete
 - **Change made:** Added an explanation in Methods, Section 3.5, that RMSE weights the same dollar error equally across differently sized orders. Included a USD 5 error example for USD 25 and USD 100 orders and explained why dollar-based RMSE is retained.
 - **Contributor(s):** Jerry Jin (@MasterJJJJ)
 - **Evidence:** [Commit b80b431 — ChangeLog added, Owen’s feedback on RMSE addressed](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b80b431dacf4205ad1d43afea51eb55eacde7fd9).
-- **Verification:** Checked the source paragraph against the reviewer’s concern. HTML rendering is pending; inspect Section 3.5 after running `make all`.
+- **Verification:** Confirmed that Section 3.5 of the [published report](https://ubc-mds-2026-27.github.io/DSCI-522-Predicting-restaurant-net-margin/) explains why a USD 5 prediction error contributes equally to RMSE on USD 25 and USD 100 orders even though its practical impact may differ.
 
 ### PEER-02: Clarify the benefit to delivery platforms
 
@@ -315,11 +305,6 @@ All three reviews available when this inventory was prepared are included below.
 - **Evidence:** TODO — add the PR or commit URL.
 - **Verification:** TODO — state what was checked and the outcome.
 
-## Additional peer checklist flags
-
-These were unchecked checklist items without a separate detailed explanation.
-Do not infer a new specific defect from an unchecked box alone. Verify the item,
-record the response, and link a detailed item above if it already covers it.
 
 ### PC-01: Author affiliations
 
@@ -341,17 +326,7 @@ record the response, and link a detailed item above if it already covers it.
 - **Evidence:** TODO — add the PR or commit URL.
 - **Verification:** TODO — state what was checked and the outcome.
 
-## Earlier instructor reminder
 
-### TA-R01: Use the Milestone 1 example as a reference
-
-- **Feedback source:** @skysheng7, Milestone 1: [issue #12](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/12).
-- **Feedback:** Compare the project with Breast Cancer Predictor 0.0.1 to identify missing requirements. Record concrete changes in the applicable feedback items rather than treating a comparison alone as a fix.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
 
 Issue #13 is excluded: the instructor explicitly replied that it was posted to
 the wrong group. Other project-planning issues are not automatically classified
