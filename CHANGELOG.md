@@ -263,25 +263,27 @@ All three reviews available when this inventory was prepared are included below.
 - **Contributor(s):** @afrah15
 - **Evidence:** TODO — add the PR or commit URL.
 - **Verification:** Ran `docker compose run --rm analysis-env make clean` followed by `docker compose run --rm analysis-env make all` without mounting SSH or Git credentials; the full pipeline executed cleanly and regenerated all outputs and `docs/index.html`.
+
 ### PEER-07: Use meaningful numerical validation ranges
 
 - **Feedback source:** Peer review by @caryling11: [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/14#issuecomment-7582225222).
 - **Feedback:** Five predictors share a 0–10,000 range despite differing units. Define justified variable-specific bounds so unrealistic observations, such as a 9,000 km delivery, do not silently pass.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Done
+- **Change made:** Replaced the shared `0`–`10000` `pointblank::col_vals_between()` rule in `scripts/02_clean_split_data.R` (Checklist 7) with individual, unit-appropriate bounds for each numeric predictor: `order_value_usd` and `discount_applied_usd` in `[0, 1000]` USD, `delivery_distance_km` in `[0, 100]` km, `estimated_prep_time_min` in `[0, 180]` minutes, and `delivery_fee_usd` in `[0, 100]` USD, plus a `pointblank::col_vals_expr()` check ensuring `discount_applied_usd <= order_value_usd`.
+- **Contributor(s):** @afrah15
+- **Evidence:** [PR #64](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/pull/64)
+- **Verification:** Executed `scripts/02_clean_split_data.R` via `docker compose run --rm analysis-env make all`; all raw observations passed the variable-specific bounds and wrote `data/processed/orders_train.csv` and `data/processed/orders_test.csv` without errors.
 
 ### PEER-08: Make validation warnings informative
 
 - **Feedback source:** Peer review by @caryling11: [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/14#issuecomment-7582225222).
 - **Feedback:** The warning seen during make all does not identify the failed check or variables. Provide enough context to locate and interpret the validation failure.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Done
+- **Change made:** Updated Checklists 10 and 11 (`pointblank::specially()` correlation checks) in `scripts/02_clean_split_data.R` to include descriptive `brief` labels and emit explicit `warning()` messages naming the checklist step, script file, offending variable(s), and Pearson correlation coefficient (`r`) whenever `|r| >= 0.95`.
+- **Contributor(s):** @afrah15
+- **Evidence:** [PR #64](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/pull/64)
+- **Verification:** Ran `docker compose run --rm analysis-env make all` and verified that the validation warning now clearly identifies Checklist 10 in `scripts/02_clean_split_data.R`, the specific predictor (`order_value_usd`), and its exact correlation with `estimated_restaurant_net_margin_usd`.
+  
 
 ### PEER-09: Repair restaurant-price-tier table rendering
 
