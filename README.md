@@ -65,29 +65,11 @@ If you already have a checkout, open its root directory and run `git pull` to ge
 
 ## Run the analysis
 
-### 1. Prepare the mounted files
+### 1. Check the project directory
 
-If `~/.ssh/id_ed25519.pub` does not exist, generate an SSH key:
+Run `docker compose config --services` from the folder containing `docker-compose.yml`. The output should include `analysis-env`.
 
-```bash
-ssh-keygen -t ed25519
-```
-
-Press Enter at each prompt to accept the default location and settings. Keep an existing key if you already have one. Docker mounts the public key into the container; if it is missing, Docker may create a directory at that path instead, preventing SSH connections.
-
-The container also mounts `~/.gitconfig`. Before starting it, check your Git identity:
-
-```bash
-git config --global user.name
-git config --global user.email
-```
-
-If either value is missing, set it on your computer, replacing these examples with your own name and GitHub email:
-
-```bash
-git config --global user.name "Your Name"
-git config --global user.email "your-email@example.com"
-```
+Docker mounts only the project directory. Running the analysis and tests requires neither an SSH key nor a Git identity. For optional development over SSH, follow the [Positron setup](CONTRIBUTING.md#working-in-the-container-with-positron-over-ssh).
 
 ### 2. Download the Docker image
 
@@ -163,11 +145,11 @@ From the repository root, run the tests in the project container:
 docker compose run --rm analysis-env Rscript -e 'testthat::test_dir("tests/testthat")'
 ```
 
-The scoring function in `R/score_model.R` calculates RMSE, MAE, and R-squared
-from observed and predicted margins. Its tests cover perfect and imperfect
-predictions, constant observations, and invalid inputs. Constant observations
-have an undefined R-squared, returned as `NA`. The testthat version is declared
-in `DESCRIPTION` and already pinned in `renv.lock`.
+The suite checks data splitting, margin summaries, and model scoring on normal, edge, and invalid inputs. Look for zero failures and errors. For example, to run only the margin summary tests, use
+
+```bash
+docker compose run --rm analysis-env Rscript -e 'testthat::test_file("tests/testthat/test-summarise-margin.R")'
+```
 
 ## Dataset and reproducibility
 
@@ -234,30 +216,9 @@ The project is organized as follows:
 └── REPORT_LICENSE.md      # License for the report text, figures, and tables
 ```
 
-## Running Tests
-
-The project uses the `testthat` package to test the R functions.
-
-To run all tests inside the Docker analysis environment, execute:
-
-```bash
-docker compose run --rm analysis-env Rscript -e 'testthat::test_dir("tests/testthat")'
-```
-
-To run tests for an individual function, execute:
-
-```bash
-docker compose run --rm analysis-env Rscript -e 'testthat::test_file("tests/testthat/test-summarise-margin.R")'
-```
-
-The tests check normal inputs, edge cases, and invalid inputs to ensure that the functions return correct results and handle errors appropriately.
-
-
 ## Troubleshooting
 
 If Docker is unavailable, start Docker Desktop and retry. If the image cannot be downloaded, check your internet connection and that the image tag in `docker-compose.yml` exists on Docker Hub.
-
-If Docker has created a directory named `~/.ssh/id_ed25519.pub` or `~/.gitconfig`, stop the container with `docker compose down`. Remove only that incorrectly created directory, then create the missing key or Git configuration using the setup instructions above before retrying.
 
 If rendering reports missing pipeline outputs, run `docker compose run --rm analysis-env make all` to build the required files. Run all container commands from the repository root; script arguments use paths relative to that directory, while the `.qmd` file reads outputs using paths relative to `analysis/`. If an R package is missing, run `git pull` and `docker compose pull` to obtain the latest environment configuration and image, then retry the failed command. If results differ between computers, compare the dataset checksum and container image tag.
 

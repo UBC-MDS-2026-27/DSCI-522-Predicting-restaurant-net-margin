@@ -7,15 +7,7 @@ TA feedback below is from **Milestone 1**, as confirmed by the team; issues
 #49–51 are the team's transcription of that feedback, not the original TA posts.
 The individual TA's name was not recorded in those issues.
 
-For each item, replace the TODO fields with the actual change, contributor(s),
-and a direct PR or commit URL. Mark the item complete only after verifying the
-fix and adding evidence. The feedback link identifies the request; it is not
-proof that the fix was implemented. A shared fix may address several items;
-link the same evidence where appropriate and explain the connection.
-
-Suggested status values: **Needs verification**, **In progress**, **Complete**,
-or **Not addressed** (with a reason). Alternative fixes are acceptable; describe
-what was actually changed rather than copying the reviewer's suggestion.
+Evidence links point to commits, pull requests, or the relevant source lines.
 
 ## TA feedback — Milestone 1
 
@@ -104,10 +96,10 @@ what was actually changed rather than copying the reviewer's suggestion.
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #50](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/50).
 - **Feedback:** Add a legend and distinguish baseline and regression predictions using readable colours and marker shapes.
 - **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Change made:** Separated the models into panels with shared scales, distinct markers, and a larger, opaque legend. Updated the caption and interpretation.
+- **Contributor(s):** Jerry Jin
+- **Evidence:** [Plot code](scripts/04_fit_evaluate_models.R#L159-L194), [Report source](analysis/restaurant-net-margin-prediction.qmd#L469-L476)
+- **Verification:** The plot definitions and narrative agree. Visual review of the rebuilt figure is pending.
 
 ### TA-10: Render readable tables
 
@@ -153,41 +145,41 @@ what was actually changed rather than copying the reviewer's suggestion.
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #50](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/50).
 - **Feedback:** Proofread phrases such as dine-in point-of-sale systems, column-wise counts, and held-out test data; use because rather than if when describing verified absence of missing data; choose consistent British or American spelling.
-- **Status:** In progress
-- **Change made:** Revised the imputation explanation and corrected phrasing such as “dine-in point-of-sale” and “held-out”.
-- **Contributor(s):** Junwen Zeng
-- **Evidence:** [Junwen Zeng, ed7fb7a](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/ed7fb7a2c5f43a81bb43741151729ee943a5865f), [Junwen Zeng, b590ad1](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b590ad1c51e1c9d21a1578fd7c5387cd34a56621)
-- **Verification:** The revised wording is present. The report still mixes spelling conventions.
+- **Status:** Complete
+- **Change made:** Corrected compound modifiers and imputation wording, standardized American spelling, and updated the description of unit tests.
+- **Contributor(s):** Junwen Zeng, Jerry Jin
+- **Evidence:** [ed7fb7a](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/ed7fb7a2c5f43a81bb43741151729ee943a5865f), [b590ad1](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b590ad1c51e1c9d21a1578fd7c5387cd34a56621), [Report source](analysis/restaurant-net-margin-prediction.qmd#L87-L210)
+- **Verification:** Checked the revised wording and spelling in the report source.
 
 ### TA-15: Document cloning and navigation
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #51](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/51).
 - **Feedback:** Add git clone and cd instructions so a new user can obtain and enter the repository.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Added the HTTPS clone command and the command to enter the project directory. Updated both after the repository rename.
+- **Contributor(s):** Jerry Jin
+- **Evidence:** [e397030](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/e39703017f9fc75a73ee78bbb50cf74148739bfa), [d773fd0](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/d773fd0cd05b3e139dd8da78af73879bda57c4b3)
+- **Verification:** The clone URL and directory name in the README match.
 
 ### TA-16: Correct the working-directory verification
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #51](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/51).
 - **Feedback:** getwd() displays a directory path, not its contents. Use list.files() or an equivalent clear file-location check, or explain how revised instructions replace this step.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Replaced the getwd() check with repository navigation and a Compose service check.
+- **Contributor(s):** Jerry Jin
+- **Evidence:** [e397030](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/e39703017f9fc75a73ee78bbb50cf74148739bfa), [README](README.md#L68-L72)
+- **Verification:** Running `docker compose config --services` at the project root returned `analysis-env`.
 
 ### TA-17: Explain SHA-256 verification output
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #51](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/51).
 - **Feedback:** Give the expected checksum, explain what a match means, and explain how to investigate a mismatch or different dataset version.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Added the expected SHA-256 hash, macOS and Windows commands, and advice for mismatches.
+- **Contributor(s):** Afrah Zilani, Jerry Jin
+- **Evidence:** [61db7dc](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/61db7dc0dea73d16b04a3182ce527c192820698b), [b80b431](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b80b431dacf4205ad1d43afea51eb55eacde7fd9)
+- **Verification:** The README explains case-insensitive comparison, dataset version changes, and how to find the reference CSV.
 
 ## Peer feedback — review issue #14
 
@@ -208,11 +200,11 @@ All three reviews available when this inventory was prepared are included below.
 
 - **Feedback source:** Peer review by @owenlin926: [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/14#issuecomment-7503529373).
 - **Feedback:** Give a concrete reason platforms would use the analysis, or narrow the stated motivation to restaurants. Suggested applications were examples, not requirements.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Explained how a delivery platform could identify low-margin promotions and suggest a minimum order value.
+- **Contributor(s):** Jerry Jin
+- **Evidence:** [Report source](analysis/restaurant-net-margin-prediction.qmd#L97)
+- **Verification:** Section 2.2 includes a concrete example and describes how a restaurant could check it.
 
 ### PEER-03: Interpret the findings in Discussion
 
@@ -250,8 +242,8 @@ All three reviews available when this inventory was prepared are included below.
 - **Feedback:** The analysis service mounts an SSH public key and Git configuration even for reproduction. Separate development setup from analysis execution, or otherwise remove unnecessary setup requirements.
 - **Status:** Done
 - **Change made:** Removed the host-specific `~/.ssh/id_ed25519.pub` and `~/.gitconfig` volume mounts from `docker-compose.yml` so only the repository directory (` .:/workspace`) is mounted, allowing anyone to reproduce the analysis without local SSH keys or Git credentials.
-- **Contributor(s):** @afrah15
-- **Evidence:** TODO — add the PR or commit URL.
+- **Contributor(s):** Afrah Zilani (Compose), Jerry Jin (documentation)
+- **Evidence:** [bed4fb8](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/bed4fb86fde81bfa1e978d13429d7498694bcff8), [Reproduction instructions](README.md#L68-L72)
 - **Verification:** Ran `docker compose run --rm analysis-env make clean` followed by `docker compose run --rm analysis-env make all` without mounting SSH or Git credentials; the full pipeline executed cleanly and regenerated all outputs and `docs/index.html`.
 
 ### PEER-07: Use meaningful numerical validation ranges
@@ -289,21 +281,21 @@ All three reviews available when this inventory was prepared are included below.
 
 - **Feedback source:** Peer review by @PaiHwai22: [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/14#issuecomment-7602307208).
 - **Feedback:** Discuss near-perfect R-squared beside the test results and figure, including the possibility of a constructed target. Additional diagnostic modelling was suggested, not mandatory.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Discussed how predictors could reproduce a constructed target and why testing against independent accounts matters.
+- **Contributor(s):** Jerry Jin
+- **Evidence:** [Report source](analysis/restaurant-net-margin-prediction.qmd#L464)
+- **Verification:** The explanation follows the test table. Both saved regression R² values round to 0.99.
 
 ### PEER-11: Interpret the small ridge penalty and similar scores
 
 - **Feedback source:** Peer review by @PaiHwai22: [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/14#issuecomment-7602307208).
 - **Feedback:** Explain that the selected penalty is at the bottom of the grid and that ridge gives nearly identical predictions to linear regression. Extending the grid is an optional investigation, not a required claim of improvement.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Explained the limited shrinkage at the smallest tested penalty and quantified the difference in test RMSE.
+- **Contributor(s):** Jerry Jin
+- **Evidence:** [Report source](analysis/restaurant-net-margin-prediction.qmd#L436), [Report source](analysis/restaurant-net-margin-prediction.qmd#L466)
+- **Verification:** The saved grid starts at the selected λ of 0.00001. The absolute test RMSE difference rounds to USD 0.00006.
 
 
 ### PC-01: Author affiliations
@@ -311,22 +303,20 @@ All three reviews available when this inventory was prepared are included below.
 - **Feedback source:** Peer review by @PaiHwai22: [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/14#issuecomment-7602307208).
 - **Feedback:** The authors-and-affiliations checkbox was unchecked. Verify that the report provides the authors and their institutional affiliation.
 - **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Change made:** Added the University of British Columbia affiliation for each author.
+- **Contributor(s):** Jerry Jin
+- **Evidence:** [Report source](analysis/restaurant-net-margin-prediction.qmd#L3-L8)
+- **Verification:** All three author entries have an affiliation. Check the title block after rendering.
 
 ### PC-02: Confirm other unchecked criteria are addressed
 
 - **Feedback source:** [Reviews in issue #14](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/14).
 - **Feedback:** @caryling11 left modularity, tests, results, conclusions, and references unchecked; @PaiHwai22 left tests, results, conclusions, and references unchecked. @owenlin926’s unchecked criteria correspond to PEER-01–PEER-05. Link relevant fixes above and record any remaining concerns without assuming all unchecked boxes imply separate defects.
 - **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
-
-
+- **Change made:** Cross-checked the review checklist against the functions, tests, results, discussion, and bibliography. See PEER-03 through PEER-05 for individual contributions.
+- **Contributor(s):** Junwen Zeng, Afrah Zilani, Jerry Jin
+- **Evidence:** [Functions](R/), [Tests](tests/testthat/), [Report source](analysis/restaurant-net-margin-prediction.qmd#L480-L531), [Bibliography](analysis/references.bib)
+- **Verification:** Three function files and three corresponding test files are present. Container test results and the final HTML still need review.
 
 Issue #13 is excluded: the instructor explicitly replied that it was posted to
 the wrong group. Other project-planning issues are not automatically classified

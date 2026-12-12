@@ -22,7 +22,7 @@ Do not include private information, credentials, or confidential data in issues.
 
 ## Initial setup
 
-All development takes place inside the Docker container. Complete the [README setup and image download](README.md#run-the-analysis) first, including the SSH key and Git configuration checks. Do not install project packages globally on your computer.
+All development takes place inside the Docker container. Complete the [README setup and image download](README.md#run-the-analysis) first. Do not install project packages globally on your computer.
 
 Install [Positron](https://positron.posit.co/download.html). Its Remote SSH feature is built in. The instructions below adapt the [course SSH guide](https://ubc-mds.github.io/DSCI_522_dsci-workflows_students/assignments/milestone2.html#positron-ssh) to this project.
 
@@ -34,13 +34,16 @@ This allows contributors to edit and execute project files using the same enviro
 
 ### 1. Start the container
 
-From the repository root, run:
+Only remote development requires an SSH key. Use your existing public key or run `ssh-keygen -t ed25519` if you do not have one. From the repository root, start the service and install your **public** key for this container. Adjust the path if your key has a different filename.
 
-```
+```bash
 docker compose up -d
+docker compose exec analysis-env install -d -m 700 /root/.ssh
+docker compose cp "$HOME/.ssh/id_ed25519.pub" analysis-env:/tmp/developer.pub
+docker compose exec analysis-env sh -c 'cat /tmp/developer.pub >> /root/.ssh/authorized_keys && chmod 600 /root/.ssh/authorized_keys'
 ```
 
-This starts the `analysis-env` service in the background. The container exposes SSH on port `2222`.
+Repeat the key installation when you recreate the container. Keep the private key on your computer.
 
 ### 2. Connect Positron to the container
 
@@ -58,36 +61,16 @@ The Terminal, Console, and Render button in this remote window execute inside th
 
 ### 4. Verify your Git identity
 
-Before committing changes, verify that your Git name and email are configured:
-
-```
-git config --list
-```
-
-The project's Docker Compose configuration mounts your local `.gitconfig` into the container. If your Git identity is missing, configure it on your host computer:
-
-```
-git config --global user.name "Your Name"
-git config --global user.email "your-email@example.com"
-```
-
-Reconnect or check the Git configuration inside the container:
-
-```
-git config --list
-```
-
-Use the email address associated with your GitHub account where appropriate.
+Run Git commands from the repository on your host computer. Changes in `/workspace` appear there automatically. Compose does not mount your Git configuration. Before committing, check your identity with `git config user.name` and `git config user.email`.
 
 ### Connection troubleshooting
 
 If `docker compose ps` does not show a running service, inspect `docker compose logs analysis-env`. Ensure Docker Desktop is running before restarting the container.
 
-If `~/.ssh/id_ed25519.pub` or `~/.gitconfig` is a directory, follow the [README troubleshooting instructions](README.md#troubleshooting). If SSH asks for a password, check that your public key is named `id_ed25519.pub` and that the private key `~/.ssh/id_ed25519` is available to your SSH client. If you use another key, update the public-key mount and SSH identity configuration to match.
+If SSH asks for a password, confirm that you installed your public key in the current container and selected the matching private key in your SSH client.
 
 After rebuilding your local container, an expected host-key change can be cleared with `ssh-keygen -R "[localhost]:2222"` before reconnecting. If port 2222 is already occupied, stop the conflicting container or use another host port in Compose and connect to that port.
 
-On Linux laptops, the mounted public key can have an owner other than root. Follow the course guide's Linux-specific `StrictModes no` Dockerfile adjustment and rebuild the image if SSH rejects the key for this reason. If GitHub asks for authentication when pushing, sign in through the browser window opened by Positron.
 
 ## Developing and Updating the Project
 
