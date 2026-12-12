@@ -40,6 +40,12 @@ be interpreted with caution.
 
 ChatGPT assisted with debugging, documentation structure and wording, and preparation of the dependency declaration. AI-generated suggestions were reviewed before incorporation into the project. The team remains responsible for the correctness of the analysis, results, and submitted code.
 
+Example prompts we used include
+
+- “Which plot do you think fits the best here?”
+- “Is this discussion making sense?”
+- “debug this code chunk for me”
+
 ## Requirements
 
 Install [Git](https://git-scm.com/downloads) and [Docker Desktop](https://www.docker.com/products/docker-desktop/) on Windows or macOS. Start Docker Desktop before running the commands below. Use Terminal on macOS or PowerShell on Windows. Internet access is required to download the image and, if the raw CSV is absent, the dataset.
