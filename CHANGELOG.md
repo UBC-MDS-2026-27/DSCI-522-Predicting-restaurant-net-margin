@@ -23,81 +23,81 @@ what was actually changed rather than copying the reviewer's suggestion.
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #49](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/49).
 - **Feedback:** The README report link returned a 404. Provide a working link and verify it opens.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Junwen corrected the report link to the Pages root. Jerry updated the URL after the repository was renamed.
+- **Contributor(s):** Junwen Zeng, Jerry Jin
+- **Evidence:** [Junwen Zeng, d29c73a](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/d29c73a6caac31730388225c845bf64178256ec1), [Jerry Jin, d773fd0](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/d773fd0cd05b3e139dd8da78af73879bda57c4b3)
+- **Verification:** The README link opened the published restaurant margin report.
 
 ### TA-02: Add numerical findings to the README
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #49](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/49).
 - **Feedback:** Include high-level findings supported by actual model results, using regression metrics appropriate to this project.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Added held-out regression metrics and explained the limits of using estimated profit margins.
+- **Contributor(s):** Junwen Zeng
+- **Evidence:** [Junwen Zeng, b92bf78](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b92bf78181d73b9bcf9f35dd25ca7b0da2a10850)
+- **Verification:** The README reports RMSE of USD 1.07, MAE of USD 0.68 and R² of 0.99, consistent with the rounded test results.
 
 ### TA-03: License the report as well as the code
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #49](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/49).
 - **Feedback:** Clearly identify a license covering report content in addition to the code license.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Added REPORT_LICENSE.md and distinguished the report’s CC BY 4.0 license from the code’s MIT license.
+- **Contributor(s):** Junwen Zeng
+- **Evidence:** [Junwen Zeng, b92bf78](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b92bf78181d73b9bcf9f35dd25ca7b0da2a10850)
+- **Verification:** Checked the README license links and coverage of original text, figures and tables.
 
 ### TA-04: Update the repository structure listing
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #49](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/49).
 - **Feedback:** Make the README directory listing reflect the root-level files and folders and their purposes.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Junwen expanded the README directory tree. Jerry added CHANGELOG.md, REPORT_LICENSE.md and the RStudio project file with descriptions.
+- **Contributor(s):** Junwen Zeng, Jerry Jin
+- **Evidence:** [Junwen Zeng, b92bf78](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b92bf78181d73b9bcf9f35dd25ca7b0da2a10850), [Jerry Jin, 67b512e](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/67b512efff17f8628fa9a3ea293a5d55c60c9466)
+- **Verification:** Compared the listing with the tracked root files and directories.
 
 ### TA-05: Explain AI use and include prompts
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #49](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/49).
 - **Feedback:** Explain which tools supported which tasks, include actual example prompts, and link instruction files if used. The two TA comments about prompts are consolidated here.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Junwen described ChatGPT use and review of suggestions. Jerry added three example prompts.
+- **Contributor(s):** Junwen Zeng, Jerry Jin
+- **Evidence:** [Junwen Zeng, b92bf78](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b92bf78181d73b9bcf9f35dd25ca7b0da2a10850), [Jerry Jin, 362fadc](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/362fadcce58f1a338df38f0d69c24f55248b48dc)
+- **Verification:** The README includes examples covering plot selection, discussion clarity and debugging.
 
 ### TA-06: Report findings in the summary
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #50](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/50).
 - **Feedback:** Replace planning language with completed findings and verified test results, including a comparison against the baseline.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Junwen replaced the planned evaluation with test findings. Jerry linked the summary values to the saved scores using inline R.
+- **Contributor(s):** Junwen Zeng, Jerry Jin
+- **Evidence:** [Junwen Zeng, b590ad1](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b590ad1c51e1c9d21a1578fd7c5387cd34a56621), [Jerry Jin, b80b431](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b80b431dacf4205ad1d43afea51eb55eacde7fd9)
+- **Verification:** The rendered summary compares regression RMSE of USD 1.07 with baseline RMSE of USD 10.79 and reports R² of 0.99.
 
 ### TA-07: Explain the research question’s importance
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #50](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/50).
 - **Feedback:** Add a clear explanation of why the question is worth investigating.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Explained why predicting estimated margins could help restaurants make pricing and promotion decisions.
+- **Contributor(s):** Junwen Zeng
+- **Evidence:** [Junwen Zeng, b590ad1](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b590ad1c51e1c9d21a1578fd7c5387cd34a56621)
+- **Verification:** Confirmed that the summary connects the research question to restaurant decisions.
 
 ### TA-08: Describe and justify evaluation metrics
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #50](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/50).
 - **Feedback:** Name and justify the metrics in Methods, and distinguish cross-validation from test evaluation. Repeated TA comments about the missing metric are consolidated here.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Junwen explained RMSE, MAE, R² and the evaluation procedure. Jerry added the limitation of measuring errors in dollars across different order sizes.
+- **Contributor(s):** Junwen Zeng, Jerry Jin
+- **Evidence:** [Junwen Zeng, b590ad1](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b590ad1c51e1c9d21a1578fd7c5387cd34a56621), [Jerry Jin, b80b431](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b80b431dacf4205ad1d43afea51eb55eacde7fd9)
+- **Verification:** Section 3.5 justifies RMSE and distinguishes training-set cross-validation from held-out evaluation.
 
 ### TA-09: Improve the final figure’s legend and symbols
 
@@ -113,51 +113,51 @@ what was actually changed rather than copying the reviewer's suggestion.
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #50](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/50).
 - **Feedback:** Render real tables, replace underscores in display labels with spaces, and use clear units and consistent rounding. The Breast Cancer Predictor example was suggested as a reference.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Junwen formatted saved results with knitr and added model table labels. Jerry replaced remaining underscored labels, added units, rounded margin statistics and repaired the price-tier rows.
+- **Contributor(s):** Junwen Zeng, Jerry Jin
+- **Evidence:** [Junwen Zeng, ed7fb7a](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/ed7fb7a2c5f43a81bb43741151729ee943a5865f), [Junwen Zeng, b590ad1](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b590ad1c51e1c9d21a1578fd7c5387cd34a56621), [Jerry Jin, 18bfed4](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/18bfed4f624624132fb10fa23b700a193da732a5)
+- **Verification:** All nine rendered tables had consistent row widths and no underscores in their cells. All 31 category counts matched the CSV.
 
 ### TA-11: Replace Discussion placeholders with results
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #50](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/50).
 - **Feedback:** In Sections 5.1 and 5.3, directly answer the question, compare models, and explain whether expectations about order value and discounts were supported.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Junwen interpreted model performance and compared order value and discounts with initial expectations. Jerry made the reported scores and correlations dynamic.
+- **Contributor(s):** Junwen Zeng, Jerry Jin
+- **Evidence:** [Junwen Zeng, b590ad1](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b590ad1c51e1c9d21a1578fd7c5387cd34a56621), [Jerry Jin, b80b431](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b80b431dacf4205ad1d43afea51eb55eacde7fd9)
+- **Verification:** Sections 5.1 and 5.3 report the baseline comparison and explain why the positive discount correlation was unexpected.
 
 ### TA-12: Correct section numbering
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #50](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/50).
 - **Feedback:** Fix the jump from Section 5.4 to 5.6.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Renumbered Future Research Directions from 5.6 to 5.5.
+- **Contributor(s):** Junwen Zeng
+- **Evidence:** [Junwen Zeng, b590ad1](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b590ad1c51e1c9d21a1578fd7c5387cd34a56621)
+- **Verification:** The rendered discussion proceeds directly from Section 5.4 to 5.5.
 
 ### TA-13: Support claims and cite software
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #50](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/50).
 - **Feedback:** Add references supporting Introduction claims and cite analysis packages, with matching reference entries.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** In progress
+- **Change made:** Added a BibTeX bibliography and citations for the dataset, R and analysis packages.
+- **Contributor(s):** Junwen Zeng
+- **Evidence:** [Junwen Zeng, b590ad1](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b590ad1c51e1c9d21a1578fd7c5387cd34a56621)
+- **Verification:** Software references are present. Background claims in the Introduction still need supporting citations.
 
 ### TA-14: Correct grammar and standardize spelling
 
 - **Feedback source:** TA, Milestone 1; transcribed in [issue #50](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/issues/50).
 - **Feedback:** Proofread phrases such as dine-in point-of-sale systems, column-wise counts, and held-out test data; use because rather than if when describing verified absence of missing data; choose consistent British or American spelling.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** In progress
+- **Change made:** Revised the imputation explanation and corrected phrasing such as “dine-in point-of-sale” and “held-out”.
+- **Contributor(s):** Junwen Zeng
+- **Evidence:** [Junwen Zeng, ed7fb7a](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/ed7fb7a2c5f43a81bb43741151729ee943a5865f), [Junwen Zeng, b590ad1](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b590ad1c51e1c9d21a1578fd7c5387cd34a56621)
+- **Verification:** The revised wording is present. The report still mixes spelling conventions.
 
 ### TA-15: Document cloning and navigation
 
@@ -218,31 +218,31 @@ All three reviews available when this inventory was prepared are included below.
 
 - **Feedback source:** Peer review by @owenlin926: [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/14#issuecomment-7503529373).
 - **Feedback:** Sections 5.1 and 5.3 should explain what the results reveal, using plots or error metrics. Reporting coefficients is an optional way to strengthen interpretation.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Junwen interpreted prediction errors and the order-value and discount relationships. Jerry tied the reported numbers to the underlying data.
+- **Contributor(s):** Junwen Zeng, Jerry Jin
+- **Evidence:** [Junwen Zeng, b590ad1](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b590ad1c51e1c9d21a1578fd7c5387cd34a56621), [Jerry Jin, b80b431](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b80b431dacf4205ad1d43afea51eb55eacde7fd9)
+- **Verification:** Sections 5.1 and 5.3 compare regression with the baseline and distinguish correlation from an independent discount effect.
 
 ### PEER-04: Complete modularity, tests, and automation
 
 - **Feedback source:** Peer review by @owenlin926: [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/14#issuecomment-7503529373).
 - **Feedback:** Extract reusable functions, add testthat tests, and automate the pipeline with Make. The reviewer noted that these were expected Milestone 4 additions.
 - **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Change made:** Junwen extracted and tested the train/test split, Afrah the margin summary and Jerry the scoring function. Jerry added Make automation and file dependencies.
+- **Contributor(s):** Junwen Zeng, Afrah Zilani, Jerry Jin
+- **Evidence:** [Junwen Zeng, 0461153](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/04611537f213ce00353e9b0f992ede45881aacac), [Afrah Zilani, c1c8994](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/c1c89945b466a8911a4458ad0b09f6103274439b), [Jerry Jin, 216e358](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/216e35821627c44b27ced406aa222be827630553), [Jerry Jin, 65f798e](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/65f798e21857298613998c7537cbf62ccaab76e0), [Jerry Jin, b80b431](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b80b431dacf4205ad1d43afea51eb55eacde7fd9)
+- **Verification:** Confirmed three function files and corresponding tests. A full test run on the merged project remains to be verified.
 
 ### PEER-05: Add the Rosenblatt DOI
 
 - **Feedback source:** Peer review by @owenlin926: [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/14#issuecomment-7503529373).
 - **Feedback:** Include https://doi.org/10.1038/s41467-024-46150-w in the reference.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Added the DOI for Rosenblatt et al. (2024) to the BibTeX entry.
+- **Contributor(s):** Junwen Zeng
+- **Evidence:** [Junwen Zeng, b590ad1](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/b590ad1c51e1c9d21a1578fd7c5387cd34a56621)
+- **Verification:** Confirmed that 10.1038/s41467-024-46150-w appears in the bibliography and rendered HTML.
 
 ### PEER-06: Simplify reproduction without development credentials
 
@@ -279,11 +279,11 @@ All three reviews available when this inventory was prepared are included below.
 
 - **Feedback source:** Peer review by @PaiHwai22: [review comment](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/14#issuecomment-7602307208).
 - **Feedback:** Dollar signs in price-tier labels render as math and disrupt rows/count alignment. Recode or escape the display labels, then verify Moderate and Premium counts remain correctly aligned.
-- **Status:** Needs verification
-- **Change made:** TODO — describe the implemented fix, or explain why not addressed.
-- **Contributor(s):** TODO
-- **Evidence:** TODO — add the PR or commit URL.
-- **Verification:** TODO — state what was checked and the outcome.
+- **Status:** Complete
+- **Change made:** Removed dollar-sign prefixes from displayed price tiers so Quarto does not interpret them as math. The source data retain their original labels.
+- **Contributor(s):** Jerry Jin
+- **Evidence:** [Jerry Jin, 18bfed4](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/commit/18bfed4f624624132fb10fa23b700a193da732a5)
+- **Verification:** The rendered table matches the CSV for Budget (2,773), Moderate (2,775) and Premium / Fine Dining (852).
 
 ### PEER-10: Explain unusually high predictive performance near the results
 
