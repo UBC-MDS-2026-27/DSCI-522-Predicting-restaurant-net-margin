@@ -213,6 +213,7 @@ The project is organized as follows:
 │   └── index.html         # Published GitHub Pages report
 ├── renv/                  # R environment configuration
 ├── .Rprofile              # Activates renv
+├── DSCI522-group-15.Rproj # RStudio project settings
 ├── .gitignore             # Git exclusions
 ├── DESCRIPTION            # R package dependencies
 ├── renv.lock              # Exact R dependency versions
@@ -220,9 +221,11 @@ The project is organized as follows:
 ├── docker-compose.yml     # Container execution configuration
 ├── Makefile               # Runs the analysis pipeline
 ├── README.md              # Project overview and reproduction instructions
+├── CHANGELOG.md           # Feedback, fixes, and links to supporting evidence
 ├── CONTRIBUTING.md        # Contributor guidelines
 ├── CODE_OF_CONDUCT.md     # Community guidelines
-└── LICENSE.md             # Code license
+├── LICENSE.md             # Code license
+└── REPORT_LICENSE.md      # License for the report text, figures, and tables
 ```
 
 ## Running Tests
