@@ -156,36 +156,41 @@ test_scores <- dplyr::bind_rows(
 )
 readr::write_csv(test_scores, file.path(table_dir, "test_scores.csv"))
 
-# Actual vs. predicted plot from the original Quarto analysis.
+# Separate panels keep the nearly identical regression predictions visible.
 prediction_data <- data.frame(
   actual_margin = test_margin,
-  `Dummy baseline` = dummy_predictions,
+  `Mean baseline` = dummy_predictions,
   `Linear regression` = linear_predictions,
   `Ridge regression` = ridge_predictions,
   check.names = FALSE
 ) |>
   tidyr::pivot_longer(-actual_margin, names_to = "Model", values_to = "Prediction")
+prediction_data$Model <- factor(prediction_data$Model, levels = test_scores$Model)
 prediction_plot <- ggplot2::ggplot(
   prediction_data,
   ggplot2::aes(x = actual_margin, y = Prediction, colour = Model, shape = Model)
 ) +
-  ggplot2::geom_point(alpha = 0.5, size = 1.5) +
+  ggplot2::facet_wrap(~Model, nrow = 1) +
+  ggplot2::geom_abline(intercept = 0, slope = 1, linetype = "dashed") +
+  ggplot2::geom_point(alpha = 0.55, size = 1.5) +
   ggplot2::scale_colour_manual(values = c(
-    "Dummy baseline" = "#009E73",
+    "Mean baseline" = "#882255",
     "Linear regression" = "#0072B2",
     "Ridge regression" = "#D55E00"
   )) +
   ggplot2::scale_shape_manual(values = c(
-    "Dummy baseline" = 16, "Linear regression" = 1, "Ridge regression" = 3
+    "Mean baseline" = 15, "Linear regression" = 1, "Ridge regression" = 4
   )) +
-  ggplot2::geom_abline(intercept = 0, slope = 1, linetype = "dashed") +
+  ggplot2::guides(
+    colour = ggplot2::guide_legend(override.aes = list(alpha = 1, size = 3))
+  ) +
   ggplot2::coord_equal() +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::theme_minimal(base_size = 12) +
+  ggplot2::theme(legend.position = "bottom", legend.title = ggplot2::element_blank()) +
   ggplot2::labs(x = "Dataset-estimated net margin (USD)",
                 y = "Predicted net margin (USD)")
 ggplot2::ggsave(file.path(figure_dir, "actual_vs_predicted.png"),
-                prediction_plot, width = 8, height = 6, dpi = 150)
+                prediction_plot, width = 10, height = 4.5, dpi = 150)
 
 saveRDS(final_linear, file.path(model_dir, "linear_regression.rds"))
 saveRDS(list(model = final_ridge, lambda = best_lambda,
