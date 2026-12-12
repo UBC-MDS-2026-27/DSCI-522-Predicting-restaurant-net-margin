@@ -12,9 +12,9 @@ The project investigates whether an order's estimated restaurant net margin (in 
 
 The supplied dataset has 8,000 orders and 26 columns. The analysis selects 11 order-time predictors and the target, creates a reproducible 80% training / 20% test split (6,400 / 1,600 orders; with random seed `522`), performs exploratory analysis, and compares a mean-prediction baseline, ordinary least-squares linear regression, and ridge regression. Model selection uses five-fold cross-validation on the training set; the held-out test set is used for final evaluation. The target is a *dataset-estimated* margin, not a verified accounting measure of realized restaurant profit.
 
-## Published report
+## Project website
 
-[Read the full analysis report](https://ubc-mds-2026-27.github.io/DSCI-522-Predicting-restaurant-net-margin/).
+[Visit the project website](https://ubc-mds-2026-27.github.io/DSCI-522-Predicting-restaurant-net-margin/) · [Read the HTML report](https://ubc-mds-2026-27.github.io/DSCI-522-Predicting-restaurant-net-margin/reports/restaurant-net-margin-prediction.html) · [Download the PDF report](https://ubc-mds-2026-27.github.io/DSCI-522-Predicting-restaurant-net-margin/reports/restaurant-net-margin-prediction.pdf)
 
 ## Key Findings
 
@@ -40,6 +40,12 @@ be interpreted with caution.
 
 ChatGPT assisted with debugging, documentation structure and wording, and preparation of the dependency declaration. AI-generated suggestions were reviewed before incorporation into the project. The team remains responsible for the correctness of the analysis, results, and submitted code.
 
+Example prompts we used include
+
+- “Which plot do you think fits the best here?”
+- “Is this discussion making sense?”
+- “debug this code chunk for me”
+
 ## Requirements
 
 Install [Git](https://git-scm.com/downloads) and [Docker Desktop](https://www.docker.com/products/docker-desktop/) on Windows or macOS. Start Docker Desktop before running the commands below. Use Terminal on macOS or PowerShell on Windows. Internet access is required to download the image and, if the raw CSV is absent, the dataset.
@@ -59,29 +65,11 @@ If you already have a checkout, open its root directory and run `git pull` to ge
 
 ## Run the analysis
 
-### 1. Prepare the mounted files
+### 1. Check the project directory
 
-If `~/.ssh/id_ed25519.pub` does not exist, generate an SSH key:
+Run `docker compose config --services` from the folder containing `docker-compose.yml`. The output should include `analysis-env`.
 
-```bash
-ssh-keygen -t ed25519
-```
-
-Press Enter at each prompt to accept the default location and settings. Keep an existing key if you already have one. Docker mounts the public key into the container; if it is missing, Docker may create a directory at that path instead, preventing SSH connections.
-
-The container also mounts `~/.gitconfig`. Before starting it, check your Git identity:
-
-```bash
-git config --global user.name
-git config --global user.email
-```
-
-If either value is missing, set it on your computer, replacing these examples with your own name and GitHub email:
-
-```bash
-git config --global user.name "Your Name"
-git config --global user.email "your-email@example.com"
-```
+Docker mounts only the project directory. Running the analysis and tests requires neither an SSH key nor a Git identity. For optional development over SSH, follow the [Positron setup](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/blob/main/CONTRIBUTING.md#working-in-the-container-with-positron-over-ssh).
 
 ### 2. Download the Docker image
 
@@ -101,43 +89,33 @@ From the repository root, run:
 docker compose run --rm analysis-env make all
 ```
 
-This downloads missing data, validates and splits the orders, generates exploratory
-figures and tables, fits and evaluates the models, renders the HTML report, and
-updates `docs/index.html`. The container supplies GNU Make 4.3 or newer.
+This command downloads missing data, validates and splits orders, creates figures and tables, fits and evaluates the models, and renders the Quarto website. The container includes GNU Make 4.3 and Quarto with Typst for PDF output.
 
-Make tracks the input data, scripts, reusable functions, report source, and
-bibliography. It rebuilds affected outputs when a dependency changes or an output
-is missing. Running the same command again without changes should run no commands.
+Open `docs/index.html` for the homepage. The About page is in `docs/about.html`. The report is available in both formats under `docs/reports/`:
 
-Open `analysis/restaurant-net-margin-prediction.html` in your browser. Check the
-table of contents, numbered figures and tables, cross-references, and references.
-The report embeds its resources. `docs/index.html` is the copy for GitHub Pages;
-commit and push `docs/` to update the online report.
+- `restaurant-net-margin-prediction.html`
+- `restaurant-net-margin-prediction.pdf`
+
+Make tracks the scripts, functions, data, results, website configuration, pages, README and bibliography. A second run with unchanged inputs should do no work.
 
 ### 4. Start again from scratch
 
-To remove the downloaded CSV and generated analysis outputs, then rebuild:
+Run these commands from the repository root with internet access to download the dataset again.
 
 ```bash
 docker compose run --rm analysis-env make clean
 docker compose run --rm analysis-env make all
 ```
 
-Cleanup preserves `docs/` so the published report remains available. A clean
-rebuild requires internet access to download the dataset again. Processed data, results, and rendered reports under `analysis/` are ignored by
-Git and regenerated by the pipeline. The original raw CSV remains tracked as a
-source dataset, so `make clean` shows that file as deleted until it is rebuilt.
+The clean step removes the raw CSV, generated analysis outputs, Quarto cache and the entire `docs/` site. The raw CSV and published site are tracked in Git. Rebuild before committing and check for unexpected dataset changes using the checksum below.
 
-### 5. Update the published report
-
-To build the report and update its local GitHub Pages copy when needed, run:
+### 5. Update the website
 
 ```bash
 docker compose run --rm analysis-env make publish
 ```
 
-This also builds any missing or outdated dependencies. It does not commit, push,
-or deploy files itself. After inspecting the report, commit and push `docs/`.
+This builds any missing or outdated prerequisites and runs `quarto render` when the site needs updating. Check for Quarto warnings and errors. Review the pages and both report formats, then include the complete `docs/` directory and its hidden `.nojekyll` file in the pull request. GitHub Pages serves `/docs` from `main` after the merge.
 
 ### 6. Container cleanup
 
@@ -157,11 +135,11 @@ From the repository root, run the tests in the project container:
 docker compose run --rm analysis-env Rscript -e 'testthat::test_dir("tests/testthat")'
 ```
 
-The scoring function in `R/score_model.R` calculates RMSE, MAE, and R-squared
-from observed and predicted margins. Its tests cover perfect and imperfect
-predictions, constant observations, and invalid inputs. Constant observations
-have an undefined R-squared, returned as `NA`. The testthat version is declared
-in `DESCRIPTION` and already pinned in `renv.lock`.
+The suite checks data splitting, margin summaries, and model scoring on normal, edge, and invalid inputs. Look for zero failures and errors. For example, to run only the margin summary tests, use
+
+```bash
+docker compose run --rm analysis-env Rscript -e 'testthat::test_file("tests/testthat/test-summarise-margin.R")'
+```
 
 ## Dataset and reproducibility
 
@@ -200,7 +178,12 @@ The project is organized as follows:
 │   └── 04_fit_evaluate_models.R
 ├── tests/
 │   └── testthat/          # Automated unit tests
-├── analysis/
+├── _quarto.yml            # Website configuration and navigation
+├── .nojekyll              # GitHub Pages marker
+├── index.qmd              # Includes this README
+├── about.qmd              # Team profiles
+├── reports/
+│   ├── references.bib
 │   └── restaurant-net-margin-prediction.qmd
 ├── data/
 │   ├── raw/               # Original dataset
@@ -210,9 +193,13 @@ The project is organized as follows:
 │   ├── tables/            # Generated CSV results
 │   └── models/            # Saved regression models
 ├── docs/
-│   └── index.html         # Published GitHub Pages report
+│   ├── .nojekyll
+│   ├── index.html         # Published homepage
+│   ├── about.html
+│   └── reports/           # HTML and PDF reports
 ├── renv/                  # R environment configuration
 ├── .Rprofile              # Activates renv
+├── DSCI522-group-15.Rproj # RStudio project settings
 ├── .gitignore             # Git exclusions
 ├── DESCRIPTION            # R package dependencies
 ├── renv.lock              # Exact R dependency versions
@@ -220,41 +207,22 @@ The project is organized as follows:
 ├── docker-compose.yml     # Container execution configuration
 ├── Makefile               # Runs the analysis pipeline
 ├── README.md              # Project overview and reproduction instructions
+├── CHANGELOG.md           # Feedback, fixes, and links to supporting evidence
 ├── CONTRIBUTING.md        # Contributor guidelines
 ├── CODE_OF_CONDUCT.md     # Community guidelines
-└── LICENSE.md             # Code license
+├── LICENSE.md             # Code license
+└── REPORT_LICENSE.md      # License for the report text, figures, and tables
 ```
-
-## Running Tests
-
-The project uses the `testthat` package to test the R functions.
-
-To run all tests inside the Docker analysis environment, execute:
-
-```bash
-docker compose run --rm analysis-env Rscript -e 'testthat::test_dir("tests/testthat")'
-```
-
-To run tests for an individual function, execute:
-
-```bash
-docker compose run --rm analysis-env Rscript -e 'testthat::test_file("tests/testthat/test-summarise-margin.R")'
-```
-
-The tests check normal inputs, edge cases, and invalid inputs to ensure that the functions return correct results and handle errors appropriately.
-
 
 ## Troubleshooting
 
 If Docker is unavailable, start Docker Desktop and retry. If the image cannot be downloaded, check your internet connection and that the image tag in `docker-compose.yml` exists on Docker Hub.
 
-If Docker has created a directory named `~/.ssh/id_ed25519.pub` or `~/.gitconfig`, stop the container with `docker compose down`. Remove only that incorrectly created directory, then create the missing key or Git configuration using the setup instructions above before retrying.
-
-If rendering reports missing pipeline outputs, run `docker compose run --rm analysis-env make all` to build the required files. Run all container commands from the repository root; script arguments use paths relative to that directory, while the `.qmd` file reads outputs using paths relative to `analysis/`. If an R package is missing, run `git pull` and `docker compose pull` to obtain the latest environment configuration and image, then retry the failed command. If results differ between computers, compare the dataset checksum and container image tag.
+If rendering reports missing pipeline outputs, run `docker compose run --rm analysis-env make all` to build the required files. Run all container commands from the repository root; script arguments use paths relative to that directory, while the `.qmd` file reads outputs using paths relative to `reports/`. If an R package is missing, run `git pull` and `docker compose pull` to obtain the latest environment configuration and image, then retry the failed command. If results differ between computers, compare the dataset checksum and container image tag.
 
 ## Contributing
 
-To change the analysis, dependencies, or published report, follow [CONTRIBUTING.md](CONTRIBUTING.md). It describes development in Positron over SSH, package updates, review, and report publication.
+To change the analysis, dependencies, or published report, follow [CONTRIBUTING.md](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/blob/main/CONTRIBUTING.md). It describes development in Positron over SSH, package updates, review, and report publication.
 
 ## Data source and attribution
 
@@ -262,7 +230,7 @@ Muthathohirin, L. *Global Food Delivery Restaurant Market 2026*. [Kaggle dataset
 
 ## Licenses
 
-- Code: MIT License (see [LICENSE.md](LICENSE.md)).
+- Code: MIT License (see [LICENSE.md](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/blob/main/LICENSE.md)).
 - Report text and original figures: CC BY 4.0
-  (see [REPORT_LICENSE.md](REPORT_LICENSE.md)).
+  (see [REPORT_LICENSE.md](https://github.com/UBC-MDS-2026-27/DSCI-522-Predicting-restaurant-net-margin/blob/main/REPORT_LICENSE.md)).
 - Dataset: Subject to the original Kaggle dataset terms.
