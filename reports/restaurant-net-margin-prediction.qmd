@@ -13,6 +13,9 @@ format:
     embed-resources: true
     toc: true
     toc-depth: 3
+  typst:
+    toc: true
+    papersize: us-letter
 execute:
   eval: true
 ---
@@ -285,6 +288,7 @@ The histogram in @fig-margin-histogram was used to examine the distribution of e
 ```{r}
 #| label: fig-margin-histogram
 #| fig-cap: "Distribution of estimated restaurant net margin in the training data."
+#| fig-alt: "Most estimated margins cluster near zero, with a long right tail and a small number of losses."
 #| echo: false
 knitr::include_graphics("../results/figures/margin_histogram.png")
 ```
@@ -293,6 +297,7 @@ The scatterplots in @fig-margin-scatterplots were used to investigate the relati
 ```{r}
 #| label: fig-margin-scatterplots
 #| fig-cap: "Estimated net margin versus order value and discount in the training data."
+#| fig-alt: "Estimated margins rise closely with order value. The association with discounts is weaker and more scattered."
 #| echo: false
 knitr::include_graphics("../results/figures/margin_scatterplots.png")
 ```
@@ -301,6 +306,7 @@ The box plot in @fig-margin-by-channel was used to compare estimated restaurant 
 ```{r}
 #| label: fig-margin-by-channel
 #| fig-cap: "Estimated net margin by order channel in the training data."
+#| fig-alt: "Box plots compare the median, spread and outliers of estimated margins for dine-in, online delivery and takeaway orders."
 #| echo: false
 knitr::include_graphics("../results/figures/margin_by_channel.png")
 ```
@@ -468,6 +474,7 @@ The test RMSEs in @tbl-test-scores differ by only USD `r sprintf("%.5f", diff(ra
 ```{r}
 #| label: fig-actual-vs-predicted
 #| fig-cap: "Predicted and dataset-estimated margins for held-out orders. The dashed line marks perfect agreement in each panel. All panels use the same scales."
+#| fig-alt: "The baseline predicts one value for all orders. Linear and ridge predictions both cluster around the diagonal of perfect agreement."
 #| echo: false
 #| out-width: "100%"
 knitr::include_graphics("../results/figures/actual_vs_predicted.png")

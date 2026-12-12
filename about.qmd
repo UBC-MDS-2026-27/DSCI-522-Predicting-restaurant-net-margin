@@ -1,0 +1,19 @@
+---
+title: "About the team"
+format: html
+toc: false
+---
+
+We are Group 15 in DSCI 522 at the University of British Columbia. Our project examines how accurately order details can predict a restaurant’s estimated margin on a food delivery order.
+
+## [Jerry Jin](https://github.com/MasterJJJJ)
+
+Hi I'm Jerry Jin, a student at the University of British Columbia. I am currently pursuing a degree in Master of Data Science and am passionate about applying data-driven solutions to real-world problems. 
+
+## [Afrah Zilani](https://github.com/afrah15)
+
+<!-- Afrah Zilani: Add your own short introduction here. -->
+
+## [Jerry Zeng](https://github.com/JerryZeng1220)
+
+<!-- Jerry Zeng: Add your own short introduction here. -->
