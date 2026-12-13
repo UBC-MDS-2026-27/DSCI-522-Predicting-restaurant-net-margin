@@ -12,8 +12,8 @@ Hi I'm Jerry Jin, a student at the University of British Columbia. I am currentl
 
 ## [Afrah Zilani](https://github.com/afrah15)
 
-<!-- Hi, I'm Afrah Zilani, a Master of Data Science student at the University of British Columbia with a background in technology and data analytics. I am passionate about building reproducible data workflows and applying statistical modeling to solve real-world business problems.-->
+Hi, I'm Afrah Zilani, a Master of Data Science student at the University of British Columbia with a background in technology and data analytics. I am passionate about building reproducible data workflows and applying statistical modeling to solve real-world business problems.
 
 ## [Jerry Zeng](https://github.com/JerryZeng1220)
 
-<!-- Jerry Zeng: Add your own short introduction here. -->
+Hi, I'm Jerry Zeng, a Master of Data Science student at the University of British Columbia. I am passionate about applying data-driven solutions to real-world problems and enjoy working with large datasets to extract meaningful insights.
