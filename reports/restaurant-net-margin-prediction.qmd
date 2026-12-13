@@ -269,14 +269,17 @@ knitr::kable(category_counts)
 #| label: tbl-margin-summary
 #| echo: false
 #| tbl-cap: "Estimated net margin in the training data."
-knitr::kable(
-  readr::read_csv("../results/tables/margin_summary.csv", show_col_types = FALSE),
-  col.names = c(
-    "Orders", "Minimum (USD)", "Median (USD)", "Mean (USD)", "SD (USD)",
-    "Maximum (USD)", "Negative orders", "Negative orders (%)"
-  ),
-  digits = 2
+margin <- readr::read_csv("../results/tables/margin_summary.csv", show_col_types = FALSE)
+margin_table <- data.frame(
+  Statistic = c("Total orders", "Orders with negative margins", "Share with negative margins",
+                "Minimum (USD)", "Median (USD)", "Mean (USD)", "Maximum (USD)",
+                "Standard deviation (USD)"),
+  Value = c(format_count(margin$Orders), format_count(margin$Negative_orders),
+            sprintf("%.2f%%", margin$Negative_percent),
+            sprintf("%.2f", c(margin$Minimum_USD, margin$Median_USD, margin$Mean_USD,
+                              margin$Maximum_USD, margin$SD_USD)))
 )
+knitr::kable(margin_table, align = c("l", "r"))
 ```
 
 ### **Data Visualization**

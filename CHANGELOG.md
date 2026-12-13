@@ -98,7 +98,7 @@ Evidence links point to commits, pull requests, or the relevant source lines.
 - **Status:** Needs verification
 - **Change made:** Separated the models into panels with shared scales, distinct markers, and a larger, opaque legend. Updated the caption and interpretation.
 - **Contributor(s):** Jerry Jin
-- **Evidence:** [Plot code](scripts/04_fit_evaluate_models.R#L159-L194), [Report source](reports/restaurant-net-margin-prediction.qmd#L475-L483)
+- **Evidence:** [Plot code](scripts/04_fit_evaluate_models.R#L159-L194), [Report source](reports/restaurant-net-margin-prediction.qmd#L478-L486)
 - **Verification:** The plot definitions and narrative agree. Visual review of the rebuilt figure is pending.
 
 ### TA-10: Render readable tables
@@ -284,7 +284,7 @@ All three reviews available when this inventory was prepared are included below.
 - **Status:** Complete
 - **Change made:** Discussed how predictors could reproduce a constructed target and why testing against independent accounts matters.
 - **Contributor(s):** Jerry Jin
-- **Evidence:** [Report source](reports/restaurant-net-margin-prediction.qmd#L470)
+- **Evidence:** [Report source](reports/restaurant-net-margin-prediction.qmd#L473)
 - **Verification:** The explanation follows the test table. Both saved regression R² values round to 0.99.
 
 ### PEER-11: Interpret the small ridge penalty and similar scores
@@ -294,7 +294,7 @@ All three reviews available when this inventory was prepared are included below.
 - **Status:** Complete
 - **Change made:** Explained the limited shrinkage at the smallest tested penalty and quantified the difference in test RMSE.
 - **Contributor(s):** Jerry Jin
-- **Evidence:** [Report source](reports/restaurant-net-margin-prediction.qmd#L442), [Report source](reports/restaurant-net-margin-prediction.qmd#L472)
+- **Evidence:** [Report source](reports/restaurant-net-margin-prediction.qmd#L445), [Report source](reports/restaurant-net-margin-prediction.qmd#L475)
 - **Verification:** The saved grid starts at the selected λ of 0.00001. The absolute test RMSE difference rounds to USD 0.00006.
 
 
@@ -315,7 +315,7 @@ All three reviews available when this inventory was prepared are included below.
 - **Status:** Needs verification
 - **Change made:** Cross-checked the review checklist against the functions, tests, results, discussion, and bibliography. See PEER-03 through PEER-05 for individual contributions.
 - **Contributor(s):** Junwen Zeng, Afrah Zilani, Jerry Jin
-- **Evidence:** [Functions](R/), [Tests](tests/testthat/), [Report source](reports/restaurant-net-margin-prediction.qmd#L487-L538), [Bibliography](reports/references.bib)
+- **Evidence:** [Functions](R/), [Tests](tests/testthat/), [Report source](reports/restaurant-net-margin-prediction.qmd#L490-L541), [Bibliography](reports/references.bib)
 - **Verification:** Three function files and three corresponding test files are present. Container test results and the final HTML still need review.
 
 Issue #13 is excluded: the instructor explicitly replied that it was posted to
